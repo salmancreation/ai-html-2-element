@@ -2,10 +2,10 @@
 
 ## Your code stays on your site
 
-- Uploaded files are stored in a private folder inside your uploads directory (`wp-content/uploads/ai2kit/jobs/…`), protected from directory listing and direct PHP execution.
+- Uploaded files are stored in a private folder inside your uploads directory (`wp-content/uploads/ai-html-2-element/jobs/…`). Direct access is denied; the plugin serves them only to logged-in administrators, while converting.
 - The conversion runs in **your browser**; the result is saved on **your server**.
 - Uploads are deleted after import, or after 24 hours (unless **Keep uploaded files for re-runs** is on).
-- Ai2Kit Free makes **no requests to Ai2Kit's servers** and collects **no usage data**.
+- AI HTML 2 Element makes **no requests to our servers** and collects **no usage data**.
 
 ## Requests to other hosts
 

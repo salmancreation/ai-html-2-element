@@ -135,7 +135,7 @@ export function classify( node: CapturedNode ): Classification {
 
 	if ( tag === 'hr' ) return { kind: 'divider' };
 
-	if ( tag === 'form' ) return { kind: 'form', fallbackReason: 'Forms need Pro to map natively' };
+	if ( tag === 'form' ) return { kind: 'form', fallbackReason: 'Forms are not converted' };
 	if ( node.frozen ) {
 		return { kind: 'embed', fallbackReason: `No Elementor widget for <${ tag }>` };
 	}

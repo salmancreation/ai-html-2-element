@@ -1,5 +1,5 @@
 /*
- * Ai2Kit design tokens — DESIGN.md §3, verbatim. Scoped under .ai2kit-app so
+ * AI HTML 2 Element design tokens — DESIGN.md §3, verbatim. Scoped under .ai2kit-app so
  * nothing leaks into wp-admin or Elementor. Components consume the semantic
  * tokens (--a2k-bg-*, --a2k-text-*, …) only, never the primitives.
  */

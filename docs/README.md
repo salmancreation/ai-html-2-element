@@ -1,6 +1,6 @@
-# Ai2Kit documentation
+# AI HTML 2 Element documentation
 
-Ai2Kit converts websites built with AI tools — Lovable, Bolt, v0, Claude, ChatGPT, Gemini Canvas — and HTML templates into native, editable Elementor pages, inside WordPress.
+AI HTML 2 Element converts websites built with AI tools — Lovable, Bolt, v0, Claude, ChatGPT, Gemini Canvas — and HTML templates into native, editable Elementor pages, inside WordPress.
 
 **Start here**
 

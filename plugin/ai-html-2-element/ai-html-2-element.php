@@ -1,9 +1,8 @@
 <?php
 /**
- * Plugin Name:       Ai2Kit – AI Website to Elementor Converter
- * Plugin URI:        https://ai2kit.com
+ * Plugin Name:       AI HTML 2 Element – Website Converter for Elementor
  * Description:       Convert AI-built sites (Lovable, Bolt, v0, Gemini, HTML templates) into editable Elementor pages — locally, inside wp-admin.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -11,7 +10,7 @@
  * Author URI:        https://modinatheme.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       ai2kit
+ * Text Domain:       ai-html-2-element
  * Domain Path:       /languages
  *
  * @package Ai2Kit
@@ -19,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AI2KIT_VERSION', '0.3.0' );
+define( 'AI2KIT_VERSION', '0.3.1' );
 define( 'AI2KIT_FILE', __FILE__ );
 define( 'AI2KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AI2KIT_URL', plugin_dir_url( __FILE__ ) );

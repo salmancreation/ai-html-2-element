@@ -33,7 +33,7 @@ Convert the Lovable fixture and one HTML template, import, then open the page on
 - [ ] Light and dark theme
 - [ ] `prefers-reduced-motion` on: no count-up, no slide animations
 - [ ] **RTL**: switch the admin to an RTL locale (or use an RTL tester plugin) — layout mirrors, previews show, arrows point the right way (`node tests/e2e/screenshots.mjs --out … ` for the screens)
-- [ ] **Bangla**: set your profile language to Bangla with the `bn_BD` files installed — every Ai2Kit string is translated (`node tests/e2e/screenshots.mjs --locale bn_BD --out …`)
+- [ ] **Bangla**: set your profile language to Bangla with the `bn_BD` files installed — every AI HTML 2 Element string is translated (`node tests/e2e/screenshots.mjs --locale bn_BD --out …`)
 - [ ] Other plugins' admin notices appear only in the "Site notices" pill, never inside the app
 - [ ] Multisite: a site admin (not super admin) can convert plain HTML but not a React build
 
@@ -45,7 +45,7 @@ Convert the Lovable fixture and one HTML template, import, then open the page on
 
 ## Release
 
-- [ ] Version bumped in `ai2kit.php` (header + `AI2KIT_VERSION`), `readme.txt` (Stable tag), `package.json` files
+- [ ] Version bumped in `ai-html-2-element.php` (header + `AI2KIT_VERSION`), `readme.txt` (Stable tag), `package.json` files
 - [ ] Changelog updated in `readme.txt`; "Tested up to" matches the latest WordPress
 - [ ] Screenshots in `.wordpress-org/` still match the UI
 - [ ] Tag `vX.Y.Z` and push — the deploy workflow publishes to WordPress.org

@@ -17,15 +17,12 @@ export function Shell( { center, children }: { center?: ReactNode; children: Rea
 					<span className={ s.logo }>
 						<Logo size={ 22 } />
 					</span>
-					<span className={ s.name }>Ai2Kit</span>
+					<span className={ s.name }>AI HTML 2 Element</span>
 				</a>
 				<div className={ s.center }>{ center }</div>
-				<nav className={ s.links } aria-label={ __( 'Ai2Kit', 'ai2kit' ) }>
+				<nav className={ s.links } aria-label={ __( 'AI HTML 2 Element', 'ai-html-2-element' ) }>
 					<SiteNotices />
-					<a href={ `${ admin }admin.php?page=ai2kit-help` }>{ __( 'Docs', 'ai2kit' ) }</a>
-					<a href={ `${ admin }admin.php?page=ai2kit-pro` } className={ s.pro }>
-						{ __( 'Pro', 'ai2kit' ) }
-					</a>
+					<a href={ `${ admin }admin.php?page=ai2kit-help` }>{ __( 'Docs', 'ai-html-2-element' ) }</a>
 				</nav>
 			</header>
 			<main className={ s.content }>{ children }</main>
@@ -80,7 +77,7 @@ function SiteNotices() {
 				<Icon name="info" size={ 14 } />
 				{ sprintf(
 					/* translators: %d: number of notices from WordPress and other plugins. */
-					_n( 'Site notice (%d)', 'Site notices (%d)', notices.length, 'ai2kit' ),
+					_n( 'Site notice (%d)', 'Site notices (%d)', notices.length, 'ai-html-2-element' ),
 					notices.length
 				) }
 			</button>

@@ -1,6 +1,6 @@
 # Preparing your site
 
-Ai2Kit converts what a browser can render. For single HTML pages that's the file itself; for React/Vite projects it's the **built** output, not the source code.
+AI HTML 2 Element converts what a browser can render. For single HTML pages that's the file itself; for React/Vite projects it's the **built** output, not the source code.
 
 ## Lovable, Bolt and other Vite + React projects
 
@@ -14,9 +14,9 @@ Ai2Kit converts what a browser can render. For single HTML pages that's the file
 
 3. ZIP the `dist` folder (the folder itself or its contents — both work) and upload it.
 
-If you upload the source ZIP (with `package.json` and `src/`), Ai2Kit tells you and shows these steps. Built without `--base=./`? Ai2Kit fixes most absolute `/assets/…` paths automatically and tells you how many it fixed.
+If you upload the source ZIP (with `package.json` and `src/`), AI HTML 2 Element tells you and shows these steps. Built without `--base=./`? AI HTML 2 Element fixes most absolute `/assets/…` paths automatically and tells you how many it fixed.
 
-Only the page at `/` is converted in the free version. Ai2Kit Pro converts every route in one job.
+Only the page at `/` is converted.
 
 ## v0 and Next.js
 

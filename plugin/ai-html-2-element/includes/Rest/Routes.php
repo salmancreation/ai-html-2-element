@@ -12,6 +12,7 @@ use ModinaTheme\Ai2Kit\Services\Importer;
 use ModinaTheme\Ai2Kit\Services\Jobs;
 use ModinaTheme\Ai2Kit\Services\JobStore;
 use ModinaTheme\Ai2Kit\Services\Preflight;
+use ModinaTheme\Ai2Kit\Services\Preview;
 use ModinaTheme\Ai2Kit\Services\Rollback;
 use ModinaTheme\Ai2Kit\Services\Settings;
 use WP_Error;
@@ -142,6 +143,7 @@ final class Routes {
 				),
 			)
 		);
+		Preview::register();
 	}
 
 	/**
@@ -167,7 +169,7 @@ final class Routes {
 			} elseif ( is_string( $request->get_param( 'html' ) ) && '' !== trim( $request->get_param( 'html' ) ) ) {
 				$job = Jobs::from_html( (string) $request->get_param( 'html' ) );
 			} else {
-				return new WP_Error( 'ai2kit_no_input', __( 'Choose a file or paste some HTML to convert.', 'ai2kit' ), array( 'status' => 400 ) );
+				return new WP_Error( 'ai2kit_no_input', __( 'Choose a file or paste some HTML to convert.', 'ai-html-2-element' ), array( 'status' => 400 ) );
 			}
 		} catch ( IngestException $e ) {
 			return new WP_Error(
@@ -203,7 +205,7 @@ final class Routes {
 	public function get_job( WP_REST_Request $request ) {
 		$job = JobStore::get( (string) $request['uuid'] );
 		if ( ! $job ) {
-			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai2kit' ), array( 'status' => 404 ) );
+			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai-html-2-element' ), array( 'status' => 404 ) );
 		}
 		return rest_ensure_response( Jobs::public_view( $job ) );
 	}
@@ -217,7 +219,7 @@ final class Routes {
 	public function discard_job( WP_REST_Request $request ) {
 		$job = JobStore::get( (string) $request['uuid'] );
 		if ( ! $job ) {
-			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai2kit' ), array( 'status' => 404 ) );
+			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai-html-2-element' ), array( 'status' => 404 ) );
 		}
 		Jobs::discard( $job );
 		return rest_ensure_response( array( 'deleted' => true ) );
@@ -232,10 +234,10 @@ final class Routes {
 	public function import( WP_REST_Request $request ) {
 		$job = JobStore::get( (string) $request['uuid'] );
 		if ( ! $job ) {
-			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai2kit' ), array( 'status' => 404 ) );
+			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai-html-2-element' ), array( 'status' => 404 ) );
 		}
 		if ( 'imported' === $job['status'] ) {
-			return new WP_Error( 'ai2kit_already_imported', __( 'This conversion was already imported. Start a new one to import again.', 'ai2kit' ), array( 'status' => 409 ) );
+			return new WP_Error( 'ai2kit_already_imported', __( 'This conversion was already imported. Start a new one to import again.', 'ai-html-2-element' ), array( 'status' => 409 ) );
 		}
 		$result = ( new Importer() )->run( $job, (array) $request->get_json_params() );
 		if ( is_wp_error( $result ) ) {
@@ -254,7 +256,7 @@ final class Routes {
 	public function undo_check( WP_REST_Request $request ) {
 		$job = JobStore::get( (string) $request['uuid'] );
 		if ( ! $job ) {
-			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai2kit' ), array( 'status' => 404 ) );
+			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai-html-2-element' ), array( 'status' => 404 ) );
 		}
 		return rest_ensure_response( Rollback::check( $job ) );
 	}
@@ -268,10 +270,10 @@ final class Routes {
 	public function undo( WP_REST_Request $request ) {
 		$job = JobStore::get( (string) $request['uuid'] );
 		if ( ! $job ) {
-			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai2kit' ), array( 'status' => 404 ) );
+			return new WP_Error( 'ai2kit_not_found', __( 'This conversion no longer exists.', 'ai-html-2-element' ), array( 'status' => 404 ) );
 		}
 		if ( 'imported' !== $job['status'] ) {
-			return new WP_Error( 'ai2kit_not_imported', __( 'Only imported conversions can be undone.', 'ai2kit' ), array( 'status' => 409 ) );
+			return new WP_Error( 'ai2kit_not_imported', __( 'Only imported conversions can be undone.', 'ai-html-2-element' ), array( 'status' => 409 ) );
 		}
 		return rest_ensure_response( Rollback::run( $job ) );
 	}

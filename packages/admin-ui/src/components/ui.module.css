@@ -114,20 +114,6 @@ select.input { max-width: none; }
 	white-space: nowrap; pointer-events: none; box-shadow: var(--a2k-shadow-md);
 }
 
-/* Upsell (§5.11) */
-.upsellWrap { position: relative; display: inline-flex; }
-.upsell {
-	display: inline-flex; align-items: center; gap: var(--a2k-space-2); border: 0; cursor: pointer;
-	padding: 2px var(--a2k-space-2) 2px 2px; border-radius: var(--a2k-radius-full);
-	background: var(--a2k-bg-brand-subtle); color: var(--a2k-text-brand); font: inherit; font-size: var(--a2k-text-xs); font-weight: var(--a2k-weight-medium);
-}
-.proTag { background: var(--a2k-bg-brand); color: var(--a2k-text-on-brand); border-radius: var(--a2k-radius-full); padding: 0 6px; font-size: 10px; font-weight: var(--a2k-weight-bold); letter-spacing: .04em; }
-.popover {
-	position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: var(--a2k-z-dropdown); width: 260px;
-	background: var(--a2k-bg-surface); border: var(--a2k-border-width) solid var(--a2k-border-default); border-radius: var(--a2k-radius-md);
-	box-shadow: var(--a2k-shadow-lg); padding: var(--a2k-space-3); font-size: var(--a2k-text-sm); line-height: var(--a2k-lh-sm); color: var(--a2k-text-secondary);
-}
-
 /* Modal (§5.11) */
 .overlay {
 	position: fixed; inset: 0; z-index: var(--a2k-z-overlay); background: color-mix(in srgb, var(--a2k-ink-900) 50%, transparent);

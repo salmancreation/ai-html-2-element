@@ -1,6 +1,6 @@
 # Reviewing a conversion
 
-After the conversion runs, the **Review** step shows what Ai2Kit built before anything is saved.
+After the conversion runs, the **Review** step shows what AI HTML 2 Element built before anything is saved.
 
 ## Sections and scores
 
@@ -8,7 +8,7 @@ Each section (Header, Hero, Features grid, FAQ, Footer …) has a thumbnail, a l
 
 - **Green (90%+)** — a close native match.
 - **Amber (70–89%)** — native, with differences worth a look.
-- **Red (below 70%)** — Ai2Kit suggests keeping it as HTML.
+- **Red (below 70%)** — AI HTML 2 Element suggests keeping it as HTML.
 
 Hover the score for its breakdown: **structure** (how much became real widgets), **styles** (how many visual properties were mapped to Elementor controls) and **HTML kept** (blocks that couldn't become widgets). The **overall match** at the top is weighted by section size.
 
@@ -25,7 +25,7 @@ You can mix them on one page.
 
 ## Design tokens
 
-The **Tokens** tab shows the colors and fonts Ai2Kit found:
+The **Tokens** tab shows the colors and fonts AI HTML 2 Element found:
 
 - **shadcn/ui themes** (Lovable, v0) — read directly from the theme variables (`--primary`, `--muted` …).
 - **Other sites** — the colors and fonts the page uses most, grouped so near-identical shades count once.

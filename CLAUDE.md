@@ -1,12 +1,12 @@
-# CLAUDE.md — Ai2Kit
+# CLAUDE.md — Ai2Kit (wp.org name: AI HTML 2 Element, slug/text domain `ai-html-2-element`)
 
 Source of truth: `PRD.md` (product + architecture; kept in the private sibling repo `../Ai2Kit-Pro` because it holds pricing and strategy — code comments cite it as "PRD §…") and [DESIGN.md](DESIGN.md) (UI tokens + patterns). Read the relevant section before changing behaviour.
 
 ## Layout
 ```
 packages/engine/     TS, zero runtime deps. capture → normalize → recognize → tokens → emit-v3 (+ score, detect)
-packages/admin-ui/   React admin app (@wordpress/element), built with @wordpress/scripts → plugin/ai2kit/build
-plugin/ai2kit/       Free WP plugin (PHP 7.4+, namespace ModinaTheme\Ai2Kit, PSR-4 in includes/)
+packages/admin-ui/   React admin app (@wordpress/element), built with @wordpress/scripts → plugin/ai-html-2-element/build
+plugin/ai-html-2-element/  Free WP plugin (PHP 7.4+, namespace ModinaTheme\Ai2Kit, PSR-4 in includes/)
 tests/fixtures/      source/ (AI-built sites) · elementor/ (reference JSON exported from real Elementor)
 ```
 
@@ -17,14 +17,14 @@ bash scripts/fetch-deps.sh                 # Elementor + Hello into .deps/ (wp-e
 npx wp-env start                           # http://localhost:8888  admin / password
 pnpm --filter @ai2kit/engine test          # Vitest: engine unit + golden + registry validation
 UPDATE_GOLDEN=1 pnpm --filter @ai2kit/engine test   # re-approve golden files after reviewing the diff
-pnpm --filter @ai2kit/admin-ui build       # → plugin/ai2kit/build
-composer install -d plugin/ai2kit
+pnpm --filter @ai2kit/admin-ui build       # → plugin/ai-html-2-element/build
+composer install -d plugin/ai-html-2-element
 npm run test:php                           # PHPUnit unit suite (no WP needed)
 npm run test:php:integration               # PHPUnit in wp-env with real WordPress + Elementor
 npm run e2e                                # Playwright: upload → convert → import → pixelmatch at 3 widths (fails < 90%)
 npm run lint:php                           # PHPCS (WordPress + PHPCompatibility 7.4) and PHPStan level 6 — both must be clean
-npm run plugin-check                       # Official Plugin Check on the release build (mounted as ai2kit-release; checked as slug ai2kit)
-node scripts/release.mjs                   # tests + build + zip → dist/ai2kit-x.y.z.zip
+npm run plugin-check                       # Official Plugin Check on the release build (mounted as ai-html-2-element-release; checked as slug ai-html-2-element)
+node scripts/release.mjs                   # tests + build + zip → dist/ai-html-2-element-x.y.z.zip
 node scripts/i18n/build-po.mjs bn_BD       # Bangla .po from scripts/i18n/bn_BD.json (fails on missing/stale strings or placeholder mismatch)
 node tests/e2e/screenshots.mjs --out .wordpress-org   # wp.org screenshots (--locale bn_BD for QA)
 node scripts/wporg/assets.mjs              # wp.org icon + banners
@@ -59,6 +59,8 @@ Docs: `docs/` (user docs + `docs/qa-checklist.md`, run before every release). CI
 - i18n: every visible string goes through `ai2kit`. Engine text (warnings, section labels, detection evidence) stays English in the engine (it's also Elementor `_title`s) and is translated in the UI by `packages/admin-ui/src/lib/engineText.ts` — add new engine messages there. Put `/* translators: */` directly before the `__()` call or minification drops it. After changing strings: rebuild the UI, `make-pot`, update `scripts/i18n/bn_BD.json`. WordPress.org language packs deliver translations (no `load_plugin_textdomain`); test locally by compiling into `wp-content/languages/plugins`.
 - RTL: `@wordpress/scripts` builds `index-rtl.css` with rtlcss, which mirrors left/right, `transform-origin` and `translateX` automatically — never add manual `.rtl` overrides (they get flipped a second time). Direction icons use `--a2k-dir` (a variable rtlcss leaves alone). Test RTL with a `gettext_with_context` 'text direction' filter (flipping `$wp_locale` at `init` is too late for the stylesheets).
 - Admin notices: core's common.js moves notices after the first `.wrap h1` — our React `<h1>` — unless there's an `hr.wp-header-end`; `Menu::render` prints one before the app root. Elementor's notices use `.e-notice`.
+- Uploaded sites live in `uploads/ai-html-2-element/jobs/{uuid}` with direct access denied (.htaccess `Require all denied`; wp.org review requirement). The converter's iframe loads them through `Services/Preview` (REST `ai2kit/v1/preview/{uuid}/{path}`, admins only via the logged-in cookie, since sub-resources carry no nonce). With plain permalinks that URL is `?rest_route=…`, so AssetRewriter makes every reference absolute (root-relative, page-relative, CSS `url(../x)`, JS `"./chunk.js"`).
+- Text domain is `ai-html-2-element`, but internal identifiers keep the `ai2kit` prefix (PHP namespace, options, table, REST namespace, admin page slug `ai2kit`, handles, CSS classes) — don't rename them; Pro depends on them.
 - Unmappable styles (gradient text, transforms, filters) go to residual CSS: structured rules from the engine, validated and scoped to `.elementor-{id}` by `ResidualCss`, printed on `elementor/frontend/before_get_builder_content`.
 
 ## Coding rules (PRD §11)

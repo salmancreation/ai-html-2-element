@@ -74,7 +74,8 @@ final class AssetRewriter {
 			}
 			$src = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$ext = strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) );
-			$out = 'css' === $ext ? $this->rewrite_css( $src ) : ( in_array( $ext, array( 'js', 'mjs' ), true ) ? $this->rewrite_js( $src ) : $this->rewrite_html( $src, dirname( $rel ) ) );
+			$dir = dirname( $rel );
+			$out = 'css' === $ext ? $this->rewrite_css( $src, $dir ) : ( in_array( $ext, array( 'js', 'mjs' ), true ) ? $this->rewrite_js( $src, $dir ) : $this->rewrite_html( $src, $dir ) );
 			if ( $out !== $src ) {
 				file_put_contents( $path, $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 			}
@@ -93,8 +94,8 @@ final class AssetRewriter {
 		if ( '' === $clean || '/' === $clean || 0 === strpos( $clean, '//' ) ) {
 			return null;
 		}
-		$decoded = rawurldecode( $clean );
-		if ( false !== strpos( $decoded, '..' ) ) {
+		$decoded = self::normalize( rawurldecode( $clean ) );
+		if ( null === $decoded ) {
 			return null;
 		}
 		if ( is_file( $this->root_dir . $decoded ) ) {
@@ -139,7 +140,7 @@ final class AssetRewriter {
 			},
 			$html
 		);
-		return $this->rewrite_css( $html );
+		return $this->rewrite_css( $html, $rel_dir );
 	}
 
 	/**
@@ -158,21 +159,52 @@ final class AssetRewriter {
 		if ( '/' === $u[0] ) {
 			return $this->resolve_root( $u );
 		}
-		$path = $base_dir . '/' . preg_replace( '#^\./#', '', $u );
-		return $this->resolve_root( $path );
+		$path = $base_dir . '/' . $u;
+		$norm = self::normalize( (string) preg_replace( '/[?#].*$/', '', $path ) );
+		if ( null === $norm ) {
+			return null;
+		}
+		return $this->resolve_root( $norm . substr( $path, strlen( (string) preg_replace( '/[?#].*$/', '', $path ) ) ) );
 	}
 
 	/**
-	 * CSS: url(/...).
+	 * Resolve "." and ".." segments of a root-relative path; null when it climbs above the root.
 	 *
-	 * @param string $css Stylesheet.
+	 * @param string $path Path starting with "/".
+	 * @return string|null
+	 */
+	private static function normalize( $path ) {
+		$out = array();
+		foreach ( explode( '/', $path ) as $seg ) {
+			if ( '' === $seg || '.' === $seg ) {
+				continue;
+			}
+			if ( '..' === $seg ) {
+				if ( ! $out ) {
+					return null;
+				}
+				array_pop( $out );
+				continue;
+			}
+			$out[] = $seg;
+		}
+		return '/' . implode( '/', $out ) . ( '/' === substr( $path, -1 ) && $out ? '/' : '' );
+	}
+
+	/**
+	 * CSS: url(/...) and url(relative) — relative to the stylesheet's folder. Files are
+	 * served from a URL that may not mirror the folder layout, so both become absolute.
+	 *
+	 * @param string $css     Stylesheet.
+	 * @param string $rel_dir Folder of the stylesheet (or HTML file) relative to the build root.
 	 * @return string
 	 */
-	public function rewrite_css( $css ) {
+	public function rewrite_css( $css, $rel_dir = '.' ) {
+		$base_dir = '.' === $rel_dir || '' === $rel_dir ? '' : '/' . trim( $rel_dir, '/' );
 		return (string) preg_replace_callback(
-			'/url\(\s*(["\']?)(\/[^"\')]+)\1\s*\)/i',
-			function ( $m ) {
-				$url = $this->resolve_root( $m[2] );
+			'/url\(\s*(["\']?)([^"\')\s]+)\1\s*\)/i',
+			function ( $m ) use ( $base_dir ) {
+				$url = $this->resolve_url( $m[2], $base_dir );
 				return null === $url ? $m[0] : 'url(' . $m[1] . $url . $m[1] . ')';
 			},
 			$css
@@ -183,19 +215,31 @@ final class AssetRewriter {
 	 * JS: string literals holding a root-relative path to an existing file,
 	 * plus Vite's preload base helper (`return"/"+e`).
 	 *
-	 * @param string $js Script.
+	 * Relative literals ("./chunk-a.js", as in dynamic imports) that name an existing
+	 * file next to the script become absolute too.
+	 *
+	 * @param string $js      Script.
+	 * @param string $rel_dir Folder of the script relative to the build root.
 	 * @return string
 	 */
-	public function rewrite_js( $js ) {
-		$js   = (string) preg_replace_callback(
-			'/(["\'`])(\/[A-Za-z0-9_\-.~@%\/]+\.[A-Za-z0-9]{2,5})\1/',
-			function ( $m ) {
-				$url = $this->resolve_root( $m[2] );
+	public function rewrite_js( $js, $rel_dir = '.' ) {
+		$base_dir = '.' === $rel_dir || '' === $rel_dir ? '' : '/' . trim( $rel_dir, '/' );
+		$js       = (string) preg_replace_callback(
+			'/(["\'`])((?:\.{1,2})?\/[A-Za-z0-9_\-.~@%\/]+\.[A-Za-z0-9]{2,5})\1/',
+			function ( $m ) use ( $base_dir ) {
+				if ( '/' === $m[2][0] ) {
+					$url = $this->resolve_root( $m[2] );
+				} else {
+					// A relative literal that names no file is just a string: don't report it.
+					$missing       = $this->missing;
+					$url           = $this->resolve_url( $m[2], $base_dir );
+					$this->missing = $missing;
+				}
 				return null === $url ? $m[0] : $m[1] . $url . $m[1];
 			},
 			$js
 		);
-		$base = $this->root_url . '/';
+		$base     = $this->root_url . '/';
 		return (string) preg_replace( '/return\s*(["\'])\/\1\s*\+/', 'return$1' . $base . '$1+', $js );
 	}
 

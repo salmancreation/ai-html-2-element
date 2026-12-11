@@ -21,7 +21,7 @@ tests_add_filter(
 	'muplugins_loaded',
 	static function () {
 		require WP_CONTENT_DIR . '/plugins/elementor/elementor.php';
-		require dirname( __DIR__, 2 ) . '/ai2kit.php';
+		require dirname( __DIR__, 2 ) . '/ai-html-2-element.php';
 	}
 );
 tests_add_filter(

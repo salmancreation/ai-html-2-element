@@ -55,7 +55,7 @@ done();
 
 const viewUrl = await page.getByRole( 'link', { name: 'View' } ).first().getAttribute( 'href' );
 const sourceUrl = await page.evaluate( () => document.querySelector( 'iframe[title="Source site preview"]' )?.getAttribute( 'src' ) ?? null );
-const jobSrc = sourceUrl ?? ( await page.evaluate( () => [ ...document.querySelectorAll( 'iframe' ) ].map( ( f ) => f.src ).find( ( s ) => s.includes( '/ai2kit/jobs/' ) ) ?? null ) );
+const jobSrc = sourceUrl ?? ( await page.evaluate( () => [ ...document.querySelectorAll( 'iframe' ) ].map( ( f ) => f.src ).find( ( s ) => s.includes( '/ai2kit/v1/preview/' ) ) ?? null ) );
 
 // The review preview iframe is gone after import; recover the job's entry URL from History's data.
 const entry = jobSrc ?? ( await page.evaluate( async () => {

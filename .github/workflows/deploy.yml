@@ -25,11 +25,11 @@ jobs:
           php-version: '8.3'
           tools: composer
       - run: corepack enable && corepack pnpm@9.15.9 install --frozen-lockfile
-      - run: composer install -d plugin/ai2kit --no-interaction --no-progress
+      - run: composer install -d plugin/ai-html-2-element --no-interaction --no-progress
 
       - name: Tag matches the plugin version
         run: |
-          v=$(grep -oP 'Version:\s*\K[\d.]+' plugin/ai2kit/ai2kit.php)
+          v=$(grep -oP 'Version:\s*\K[\d.]+' plugin/ai-html-2-element/ai-html-2-element.php)
           [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} ≠ plugin version $v"; exit 1; }
 
       - name: Test, build and package
@@ -40,11 +40,11 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: ai2kit
-          BUILD_DIR: dist/ai2kit
+          SLUG: ai-html-2-element
+          BUILD_DIR: dist/ai-html-2-element
           ASSETS_DIR: .wordpress-org
 
       - name: Attach the ZIP to the GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/ai2kit-*.zip
+          files: dist/ai-html-2-element-*.zip

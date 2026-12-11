@@ -6,7 +6,7 @@ You uploaded the project source, or the build can't find its files. Upload the b
 
 ## Images are missing
 
-The build uses absolute paths (`/assets/…`). Ai2Kit fixes most of them automatically (the Check step says how many); building with `--base=./` fixes the rest. For images hosted elsewhere, check **Settings → Import remote images**.
+The build uses absolute paths (`/assets/…`). AI HTML 2 Element fixes most of them automatically (the Check step says how many); building with `--base=./` fixes the rest. For images hosted elsewhere, check **Settings → Import remote images**.
 
 ## Imported pages render blank
 
@@ -18,7 +18,7 @@ Switch it to **HTML** in Review to keep it pixel-exact, or keep it **Native** an
 
 ## Fonts don't match
 
-Ai2Kit sets the font family on each widget and adds fonts to your Global Fonts; Elementor loads Google Fonts automatically. Fonts the site hosts itself need to be added in **Elementor → Custom Fonts** (Pro) or by your theme.
+AI HTML 2 Element sets the font family on each widget and adds fonts to your Global Fonts; Elementor loads Google Fonts automatically. Fonts the site hosts itself need to be added in **Elementor → Custom Fonts** (Pro) or by your theme.
 
 ## "This ZIP is the project source, not the built site"
 

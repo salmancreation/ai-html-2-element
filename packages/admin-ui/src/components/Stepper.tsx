@@ -6,9 +6,9 @@ import s from './Stepper.module.css';
 export type StepIndex = 0 | 1 | 2 | 3;
 
 export function Stepper( { current, complete = false }: { current: StepIndex; complete?: boolean } ) {
-	const steps = [ __( 'Upload', 'ai2kit' ), __( 'Check', 'ai2kit' ), __( 'Review', 'ai2kit' ), __( 'Import', 'ai2kit' ) ];
+	const steps = [ __( 'Upload', 'ai-html-2-element' ), __( 'Check', 'ai-html-2-element' ), __( 'Review', 'ai-html-2-element' ), __( 'Import', 'ai-html-2-element' ) ];
 	return (
-		<ol className={ s.stepper } aria-label={ __( 'Conversion steps', 'ai2kit' ) }>
+		<ol className={ s.stepper } aria-label={ __( 'Conversion steps', 'ai-html-2-element' ) }>
 			{ steps.map( ( label, i ) => {
 				const done = i < current || ( complete && i === current );
 				const isCurrent = i === current && ! complete;

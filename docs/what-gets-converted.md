@@ -1,6 +1,6 @@
 # What gets converted
 
-Ai2Kit reads the page as the browser renders it — at 1440, 1024 and 390 px wide — and rebuilds it with Elementor's own building blocks.
+AI HTML 2 Element reads the page as the browser renders it — at 1440, 1024 and 390 px wide — and rebuilds it with Elementor's own building blocks.
 
 ## Layout
 
@@ -27,7 +27,7 @@ With **Elementor format → Atomic elements (v4)**, headings, paragraphs, button
 
 ## Accordions and FAQs
 
-Ai2Kit opens every item while converting, reads the answer, and builds Elementor's **Accordion** widget — so answers that were hidden until clicked aren't lost. This works for:
+AI HTML 2 Element opens every item while converting, reads the answer, and builds Elementor's **Accordion** widget — so answers that were hidden until clicked aren't lost. This works for:
 
 - Radix/shadcn accordions (Lovable, v0) and others that use `aria-expanded`;
 - native `<details>`/`<summary>`.
@@ -54,5 +54,5 @@ Gradient text, rotations, blur and similar effects are kept as a small styleshee
 
 - App features: logins, dashboards, databases, anything that needs a backend.
 - `canvas`/WebGL, and complex absolutely positioned layouts (kept as HTML).
-- Forms, tabs and carousels are kept as static, editable content in Free (forms as HTML). Ai2Kit Pro maps tabs and carousels to native widgets.
-- Only the page at `/` of a multi-page app (Pro converts every route).
+- Forms are kept as HTML; tabs and carousels are kept as static, editable content.
+- Only the page at `/` of a multi-page app.

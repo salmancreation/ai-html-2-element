@@ -18,7 +18,7 @@ import { ComparePanel } from '../components/ComparePanel';
 import { TokenCard } from '../components/TokenCard';
 import { ImportSummary } from '../components/ImportSummary';
 import { Icon } from '../components/Icon';
-import { Button, Card, ErrorNotice, Field, Modal, Segmented, Spinner, UpsellChip, inputClass, useToast } from '../components/ui';
+import { Button, Card, ErrorNotice, Field, Modal, Segmented, Spinner, inputClass, useToast } from '../components/ui';
 import s from '../components/convert.module.css';
 import r from '../components/review.module.css';
 
@@ -86,7 +86,7 @@ export function Convert() {
 		setFixing( id );
 		try {
 			setPreflight( await api.fix( id ) );
-			toast( 'success', __( 'Fixed.', 'ai2kit' ) );
+			toast( 'success', __( 'Fixed.', 'ai-html-2-element' ) );
 		} catch ( e ) {
 			toast( 'danger', asApiError( e ).message );
 		} finally {
@@ -246,7 +246,7 @@ export function Convert() {
 				'success',
 				sprintf(
 					/* translators: %d: number of pages moved to trash. */
-					_n( 'Undone — %d page moved to trash.', 'Undone — %d pages moved to trash.', res.trashed, 'ai2kit' ),
+					_n( 'Undone — %d page moved to trash.', 'Undone — %d pages moved to trash.', res.trashed, 'ai-html-2-element' ),
 					res.trashed
 				)
 			);
@@ -269,19 +269,19 @@ export function Convert() {
 		if ( step === 'upload' ) {
 			return (
 				<>
-					<PageTitle title={ __( 'Convert', 'ai2kit' ) } lead={ __( 'Turn an AI-built site into an editable Elementor page.', 'ai2kit' ) } />
+					<PageTitle title={ __( 'Convert', 'ai-html-2-element' ) } lead={ __( 'Turn an AI-built site into an editable Elementor page.', 'ai-html-2-element' ) } />
 					{ welcome && (
 						<Card className={ s.welcome }>
-							<h2 className={ s.cardTitle }>{ __( 'Convert AI-built sites into editable Elementor pages.', 'ai2kit' ) }</h2>
+							<h2 className={ s.cardTitle }>{ __( 'Convert AI-built sites into editable Elementor pages.', 'ai-html-2-element' ) }</h2>
 							<ul className={ s.bullets }>
 								<li>
-									<Icon name="shield" /> { __( 'Local & private — your code never leaves this site', 'ai2kit' ) }
+									<Icon name="shield" /> { __( 'Local & private — your code never leaves this site', 'ai-html-2-element' ) }
 								</li>
 								<li>
-									<Icon name="layers" /> { __( 'Native widgets, global colors and fonts', 'ai2kit' ) }
+									<Icon name="layers" /> { __( 'Native widgets, global colors and fonts', 'ai-html-2-element' ) }
 								</li>
 								<li>
-									<Icon name="check" /> { __( 'Works on Elementor Free', 'ai2kit' ) }
+									<Icon name="check" /> { __( 'Works on Elementor Free', 'ai-html-2-element' ) }
 								</li>
 							</ul>
 							<Button
@@ -292,14 +292,14 @@ export function Convert() {
 									api.saveSettings( { welcomeDone: true } ).catch( () => undefined );
 								} }
 							>
-								{ __( 'Start converting', 'ai2kit' ) }
+								{ __( 'Start converting', 'ai-html-2-element' ) }
 							</Button>
 						</Card>
 					) }
-					{ preflight && preflight.ready && <p className={ s.ready }>{ __( 'Your site is ready ✓', 'ai2kit' ) }</p> }
+					{ preflight && preflight.ready && <p className={ s.ready }>{ __( 'Your site is ready ✓', 'ai-html-2-element' ) }</p> }
 					{ preflight && ! preflight.ready && (
 						<Card className={ s.mb }>
-							<h2 className={ s.cardTitle }>{ __( 'Before you start', 'ai2kit' ) }</h2>
+							<h2 className={ s.cardTitle }>{ __( 'Before you start', 'ai-html-2-element' ) }</h2>
 							<PreflightList checks={ preflight.checks.filter( ( c ) => c.status !== 'success' ) } onFix={ fix } fixing={ fixing } />
 						</Card>
 					) }
@@ -307,7 +307,7 @@ export function Convert() {
 					<div className={ s.uploadStatus } aria-live="polite">
 						{ uploading && (
 							<span className={ s.detecting }>
-								<Spinner /> { __( 'Uploading and checking your files…', 'ai2kit' ) }
+								<Spinner /> { __( 'Uploading and checking your files…', 'ai-html-2-element' ) }
 							</span>
 						) }
 						{ source && ! uploading && <SourceBadge source={ source } /> }
@@ -315,7 +315,7 @@ export function Convert() {
 							<span className={ s.muted }>
 								{ sprintf(
 									/* translators: %d: number of files. */
-									_n( '%d file', '%d files', job.fileCount, 'ai2kit' ),
+									_n( '%d file', '%d files', job.fileCount, 'ai-html-2-element' ),
 									job.fileCount
 								) }
 							</span>
@@ -324,9 +324,9 @@ export function Convert() {
 					{ uploadError && <ErrorNotice title={ uploadError.message } next={ uploadError.data?.hint } details={ JSON.stringify( uploadError ) } /> }
 					{ isSourceZip && (
 						<ErrorNotice
-							title={ __( 'This ZIP is the project source, not the built site.', 'ai2kit' ) }
-							why={ __( 'Ai2Kit converts the built output that a browser can render.', 'ai2kit' ) }
-							next={ __( 'Run "npm run build -- --base=./" and upload the dist folder as a ZIP.', 'ai2kit' ) }
+							title={ __( 'This ZIP is the project source, not the built site.', 'ai-html-2-element' ) }
+							why={ __( 'AI HTML 2 Element converts the built output that a browser can render.', 'ai-html-2-element' ) }
+							next={ __( 'Run "npm run build -- --base=./" and upload the dist folder as a ZIP.', 'ai-html-2-element' ) }
 						/>
 					) }
 				</>
@@ -336,61 +336,58 @@ export function Convert() {
 		if ( step === 'check' && job ) {
 			return (
 				<>
-					<PageTitle title={ __( 'Check', 'ai2kit' ) } lead={ job.title } aside={ source && <SourceBadge source={ source } /> } />
+					<PageTitle title={ __( 'Check', 'ai-html-2-element' ) } lead={ job.title } aside={ source && <SourceBadge source={ source } /> } />
 					<div className={ s.checkGrid }>
 						<Card>
-							<h2 className={ s.cardTitle }>{ __( 'Output', 'ai2kit' ) }</h2>
+							<h2 className={ s.cardTitle }>{ __( 'Output', 'ai-html-2-element' ) }</h2>
 							<div className={ s.stack }>
 								<Segmented
-									label={ __( 'Create', 'ai2kit' ) }
+									label={ __( 'Create', 'ai-html-2-element' ) }
 									value={ output }
 									onChange={ setOutput }
 									options={ [
-										{ value: 'page', label: __( 'New page', 'ai2kit' ) },
-										{ value: 'template', label: __( 'Template', 'ai2kit' ) },
+										{ value: 'page', label: __( 'New page', 'ai-html-2-element' ) },
+										{ value: 'template', label: __( 'Template', 'ai-html-2-element' ) },
 									] }
 								/>
-								<Field label={ __( 'Title', 'ai2kit' ) }>{ ( id ) => <input id={ id } className={ inputClass } value={ title } onChange={ ( e ) => setTitle( e.target.value ) } /> }</Field>
+								<Field label={ __( 'Title', 'ai-html-2-element' ) }>{ ( id ) => <input id={ id } className={ inputClass } value={ title } onChange={ ( e ) => setTitle( e.target.value ) } /> }</Field>
 								<Field
-									label={ __( 'Elementor format', 'ai2kit' ) }
+									label={ __( 'Elementor format', 'ai-html-2-element' ) }
 									help={
 										resolvedFormat === 'v4'
-											? __( 'Atomic elements (v4) with classes and responsive styles. Widgets without an atomic version stay classic.', 'ai2kit' )
-											: __( 'Containers and classic widgets (v3). They also work alongside the Atomic editor.', 'ai2kit' )
+											? __( 'Atomic elements (v4) with classes and responsive styles. Widgets without an atomic version stay classic.', 'ai-html-2-element' )
+											: __( 'Containers and classic widgets (v3). They also work alongside the Atomic editor.', 'ai-html-2-element' )
 									}
 								>
 									{ ( id ) => (
 										<select id={ id } className={ inputClass } value={ format } onChange={ ( e ) => setFormat( e.target.value as 'auto' | 'v3' | 'v4' ) }>
 											<option value="auto">
-												{ cfg.elementor.atomic ? __( 'Auto (v4)', 'ai2kit' ) : __( 'Auto (v3)', 'ai2kit' ) }
+												{ cfg.elementor.atomic ? __( 'Auto (v4)', 'ai-html-2-element' ) : __( 'Auto (v3)', 'ai-html-2-element' ) }
 											</option>
 											<option value="v4" disabled={ ! cfg.elementor.atomic }>
-												{ __( 'Atomic elements (v4)', 'ai2kit' ) }
+												{ __( 'Atomic elements (v4)', 'ai-html-2-element' ) }
 											</option>
-											<option value="v3">{ __( 'Classic widgets (v3)', 'ai2kit' ) }</option>
+											<option value="v3">{ __( 'Classic widgets (v3)', 'ai-html-2-element' ) }</option>
 										</select>
 									) }
 								</Field>
 								<div className={ s.routeRow }>
 									<span>
-										<strong>{ __( 'Pages', 'ai2kit' ) }</strong>
-										<span className={ s.muted }>{ __( 'The page at "/" is converted.', 'ai2kit' ) }</span>
+										<strong>{ __( 'Pages', 'ai-html-2-element' ) }</strong>
+										<span className={ s.muted }>{ __( 'The page at "/" is converted.', 'ai-html-2-element' ) }</span>
 									</span>
-									<UpsellChip detail={ __( 'Ai2Kit Pro discovers every route of your site and converts them in one job, with header, footer and menus.', 'ai2kit' ) }>
-										{ __( 'Convert all routes', 'ai2kit' ) }
-									</UpsellChip>
 								</div>
 							</div>
 						</Card>
 						<Card>
-							<h2 className={ s.cardTitle }>{ __( 'Checks', 'ai2kit' ) }</h2>
-							{ preflight ? <PreflightList checks={ preflight.checks } onFix={ fix } fixing={ fixing } /> : <Spinner label={ __( 'Checking…', 'ai2kit' ) } /> }
+							<h2 className={ s.cardTitle }>{ __( 'Checks', 'ai-html-2-element' ) }</h2>
+							{ preflight ? <PreflightList checks={ preflight.checks } onFix={ fix } fixing={ fixing } /> : <Spinner label={ __( 'Checking…', 'ai-html-2-element' ) } /> }
 							{ job.rewrite.fixed > 0 && (
 								<p className={ s.note }>
 									<Icon name="check" size={ 14 } />
 									{ sprintf(
 										/* translators: %d: number of asset paths. */
-										_n( 'We fixed %d absolute asset path automatically.', 'We fixed %d absolute asset paths automatically.', job.rewrite.fixed, 'ai2kit' ),
+										_n( 'We fixed %d absolute asset path automatically.', 'We fixed %d absolute asset paths automatically.', job.rewrite.fixed, 'ai-html-2-element' ),
 										job.rewrite.fixed
 									) }
 								</p>
@@ -399,11 +396,11 @@ export function Convert() {
 								<ErrorNotice
 									title={ sprintf(
 										/* translators: %d: number of files. */
-										_n( '%d referenced file couldn\'t be found.', '%d referenced files couldn\'t be found.', job.rewrite.missing.length, 'ai2kit' ),
+										_n( '%d referenced file couldn\'t be found.', '%d referenced files couldn\'t be found.', job.rewrite.missing.length, 'ai-html-2-element' ),
 										job.rewrite.missing.length
 									) }
 									why={ job.rewrite.missing.slice( 0, 5 ).join( ', ' ) }
-									next={ __( 'Tip: build with "npm run build -- --base=./" and include the whole dist folder.', 'ai2kit' ) }
+									next={ __( 'Tip: build with "npm run build -- --base=./" and include the whole dist folder.', 'ai-html-2-element' ) }
 								/>
 							) }
 							{ job.skipped.length > 0 && (
@@ -411,7 +408,7 @@ export function Convert() {
 									<Icon name="shield" size={ 14 } />
 									{ sprintf(
 										/* translators: %d: number of files. */
-										_n( '%d server-side file was left out for safety.', '%d server-side files were left out for safety.', job.skipped.length, 'ai2kit' ),
+										_n( '%d server-side file was left out for safety.', '%d server-side files were left out for safety.', job.skipped.length, 'ai-html-2-element' ),
 										job.skipped.length
 									) }
 								</p>
@@ -425,10 +422,10 @@ export function Convert() {
 		if ( step === 'convert' ) {
 			return (
 				<>
-					<PageTitle title={ __( 'Converting', 'ai2kit' ) } lead={ __( 'This runs in your browser. Nothing is uploaded anywhere else.', 'ai2kit' ) } />
+					<PageTitle title={ __( 'Converting', 'ai-html-2-element' ) } lead={ __( 'This runs in your browser. Nothing is uploaded anywhere else.', 'ai-html-2-element' ) } />
 					{ runError && (
 						<div className={ s.mb }>
-							<ErrorNotice title={ __( 'The conversion stopped.', 'ai2kit' ) } why={ runError } next={ __( 'Check the technical log, then try again. React builds must be the built dist folder.', 'ai2kit' ) } details={ log.join( '\n' ) } />
+							<ErrorNotice title={ __( 'The conversion stopped.', 'ai-html-2-element' ) } why={ runError } next={ __( 'Check the technical log, then try again. React builds must be the built dist folder.', 'ai-html-2-element' ) } details={ log.join( '\n' ) } />
 						</div>
 					) }
 					<ProgressPanel stages={ stages } log={ log } frameRef={ frameRef } onCancel={ cancelRun } />
@@ -441,21 +438,21 @@ export function Convert() {
 			return (
 				<>
 					<PageTitle
-						title={ __( 'Review', 'ai2kit' ) }
+						title={ __( 'Review', 'ai-html-2-element' ) }
 						lead={ sprintf(
 							/* translators: 1: number of sections, 2: overall score. */
-							__( '%1$d sections · %2$d%% overall match', 'ai2kit' ),
+							__( '%1$d sections · %2$d%% overall match', 'ai-html-2-element' ),
 							res.sections.length,
 							res.overall
 						) }
 						aside={
 							<Segmented
-								label={ __( 'Review view', 'ai2kit' ) }
+								label={ __( 'Review view', 'ai-html-2-element' ) }
 								value={ tab }
 								onChange={ setTab }
 								options={ [
-									{ value: 'sections', label: __( 'Sections', 'ai2kit' ) },
-									{ value: 'tokens', label: __( 'Tokens', 'ai2kit' ) },
+									{ value: 'sections', label: __( 'Sections', 'ai-html-2-element' ) },
+									{ value: 'tokens', label: __( 'Tokens', 'ai-html-2-element' ) },
 								] }
 							/>
 						}
@@ -467,7 +464,7 @@ export function Convert() {
 					) }
 					{ tab === 'sections' ? (
 						<div className={ r.reviewGrid }>
-							<ul className={ r.rows } aria-label={ __( 'Sections', 'ai2kit' ) }>
+							<ul className={ r.rows } aria-label={ __( 'Sections', 'ai-html-2-element' ) }>
 								{ res.sections.map( ( sec ) => {
 									const key = conv.analysis.sections.find( ( x ) => x.id === sec.id )?.key;
 									return (
@@ -505,7 +502,7 @@ export function Convert() {
 				/>
 			);
 		}
-		return <Spinner label={ __( 'Loading…', 'ai2kit' ) } />;
+		return <Spinner label={ __( 'Loading…', 'ai-html-2-element' ) } />;
 	} )();
 
 	const actions = ( (): JSX.Element | null => {
@@ -515,7 +512,7 @@ export function Convert() {
 					<ActionBar
 						end={
 							<Button variant="primary" iconAfter="arrowRight" disabled={ ! job || uploading || isSourceZip } onClick={ () => setStep( 'check' ) }>
-								{ __( 'Continue', 'ai2kit' ) }
+								{ __( 'Continue', 'ai-html-2-element' ) }
 							</Button>
 						}
 					/>
@@ -525,13 +522,13 @@ export function Convert() {
 					<ActionBar
 						start={
 							<Button variant="ghost" icon="arrowLeft" onClick={ () => setStep( 'upload' ) }>
-								{ __( 'Back', 'ai2kit' ) }
+								{ __( 'Back', 'ai-html-2-element' ) }
 							</Button>
 						}
-						status={ blocking.length ? __( 'Fix the blocking checks to continue.', 'ai2kit' ) : undefined }
+						status={ blocking.length ? __( 'Fix the blocking checks to continue.', 'ai-html-2-element' ) : undefined }
 						end={
 							<Button variant="primary" iconAfter="arrowRight" disabled={ blocking.length > 0 || ! preflight } onClick={ () => setStep( 'convert' ) }>
-								{ __( 'Start conversion', 'ai2kit' ) }
+								{ __( 'Start conversion', 'ai-html-2-element' ) }
 							</Button>
 						}
 					/>
@@ -541,12 +538,12 @@ export function Convert() {
 					<ActionBar
 						start={
 							<Button variant="ghost" icon="arrowLeft" onClick={ cancelRun }>
-								{ __( 'Back', 'ai2kit' ) }
+								{ __( 'Back', 'ai-html-2-element' ) }
 							</Button>
 						}
 						end={
 							<Button variant="primary" icon="refresh" onClick={ startRun }>
-								{ __( 'Try again', 'ai2kit' ) }
+								{ __( 'Try again', 'ai-html-2-element' ) }
 							</Button>
 						}
 					/>
@@ -557,14 +554,14 @@ export function Convert() {
 					<ActionBar
 						start={
 							<Button variant="ghost" icon="arrowLeft" disabled={ step === 'importing' } onClick={ () => setStep( 'check' ) }>
-								{ __( 'Back', 'ai2kit' ) }
+								{ __( 'Back', 'ai-html-2-element' ) }
 							</Button>
 						}
 						status={
 							conv
 								? sprintf(
 										/* translators: 1: native sections, 2: HTML sections. */
-										__( '%1$d native · %2$d kept as HTML', 'ai2kit' ),
+										__( '%1$d native · %2$d kept as HTML', 'ai-html-2-element' ),
 										conv.result.sections.filter( ( x ) => x.mode === 'native' ).length,
 										conv.result.sections.filter( ( x ) => x.mode === 'html' ).length
 								  )
@@ -572,7 +569,7 @@ export function Convert() {
 						}
 						end={
 							<Button variant="primary" icon="upload" loading={ step === 'importing' } onClick={ doImport }>
-								{ __( 'Import to WordPress', 'ai2kit' ) }
+								{ __( 'Import to WordPress', 'ai-html-2-element' ) }
 							</Button>
 						}
 					/>
@@ -595,12 +592,12 @@ export function Convert() {
 			{ actions }
 			{ pasteOpen && (
 				<Modal
-					title={ __( 'Paste HTML', 'ai2kit' ) }
+					title={ __( 'Paste HTML', 'ai-html-2-element' ) }
 					onClose={ () => setPasteOpen( false ) }
 					footer={
 						<>
 							<Button variant="ghost" onClick={ () => setPasteOpen( false ) }>
-								{ __( 'Cancel', 'ai2kit' ) }
+								{ __( 'Cancel', 'ai-html-2-element' ) }
 							</Button>
 							<Button
 								variant="primary"
@@ -611,35 +608,35 @@ export function Convert() {
 									upload( pasted );
 								} }
 							>
-								{ __( 'Use this HTML', 'ai2kit' ) }
+								{ __( 'Use this HTML', 'ai-html-2-element' ) }
 							</Button>
 						</>
 					}
 				>
-					<Field label={ __( 'HTML', 'ai2kit' ) } help={ __( 'A full page from Claude, ChatGPT or Gemini Canvas works best.', 'ai2kit' ) }>
+					<Field label={ __( 'HTML', 'ai-html-2-element' ) } help={ __( 'A full page from Claude, ChatGPT or Gemini Canvas works best.', 'ai-html-2-element' ) }>
 						{ ( id ) => <textarea id={ id } className={ inputClass } value={ pasted } onChange={ ( e ) => setPasted( e.target.value ) } placeholder="<!doctype html>…" /> }
 					</Field>
 				</Modal>
 			) }
 			{ undoOpen && (
 				<Modal
-					title={ __( 'Undo this import?', 'ai2kit' ) }
+					title={ __( 'Undo this import?', 'ai-html-2-element' ) }
 					onClose={ () => setUndoOpen( false ) }
 					footer={
 						<>
 							<Button variant="ghost" onClick={ () => setUndoOpen( false ) }>
-								{ __( 'Keep it', 'ai2kit' ) }
+								{ __( 'Keep it', 'ai-html-2-element' ) }
 							</Button>
 							<Button variant="danger" loading={ undoing } onClick={ doUndo }>
-								{ __( 'Undo import', 'ai2kit' ) }
+								{ __( 'Undo import', 'ai-html-2-element' ) }
 							</Button>
 						</>
 					}
 				>
-					<p>{ __( 'The page moves to the trash, the images this import added are deleted, and your Global Colors & Fonts are restored.', 'ai2kit' ) }</p>
+					<p>{ __( 'The page moves to the trash, the images this import added are deleted, and your Global Colors & Fonts are restored.', 'ai-html-2-element' ) }</p>
 					{ undoEdited && (
 						<p className={ s.warnText }>
-							<Icon name="alert" size={ 14 } /> { __( 'These pages have been edited since import.', 'ai2kit' ) }
+							<Icon name="alert" size={ 14 } /> { __( 'These pages have been edited since import.', 'ai-html-2-element' ) }
 						</p>
 					) }
 				</Modal>

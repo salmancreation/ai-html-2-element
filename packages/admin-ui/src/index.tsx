@@ -1,4 +1,4 @@
-/** Ai2Kit admin app entry. Mounts into #ai2kit-root (.ai2kit-app). */
+/** AI HTML 2 Element admin app entry. Mounts into #ai2kit-root (.ai2kit-app). */
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import './styles/tokens.css';
 import './styles/base.css';
@@ -7,7 +7,7 @@ import { resolveTheme } from './lib/format';
 import { Convert } from './screens/Convert';
 import { History } from './screens/History';
 import { Settings } from './screens/Settings';
-import { Help, Pro } from './screens/Info';
+import { Help } from './screens/Info';
 
 function App( { root }: { root: HTMLElement } ) {
 	const cfg = window.ai2kitConfig;
@@ -27,7 +27,6 @@ function App( { root }: { root: HTMLElement } ) {
 			{ cfg.screen === 'history' && <History /> }
 			{ cfg.screen === 'settings' && <Settings onTheme={ setTheme } /> }
 			{ cfg.screen === 'help' && <Help /> }
-			{ cfg.screen === 'pro' && <Pro /> }
 			{ cfg.screen === 'convert' && <Convert /> }
 		</ToastProvider>
 	);

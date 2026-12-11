@@ -26,7 +26,7 @@ final class Jobs {
 	 */
 	public static function from_upload( array $file ) {
 		if ( ! empty( $file['error'] ) ) {
-			throw new IngestException( 'ai2kit_upload_failed', __( 'The upload didn\'t finish.', 'ai2kit' ), __( 'Check your connection and the server upload limit, then try again.', 'ai2kit' ) );
+			throw new IngestException( 'ai2kit_upload_failed', __( 'The upload didn\'t finish.', 'ai-html-2-element' ), __( 'Check your connection and the server upload limit, then try again.', 'ai-html-2-element' ) );
 		}
 		$tmp  = (string) ( $file['tmp_name'] ?? '' );
 		$name = sanitize_file_name( (string) ( $file['name'] ?? '' ) );
@@ -39,22 +39,22 @@ final class Jobs {
 		 */
 		$trusted = (bool) apply_filters( 'ai2kit_trust_upload_path', false );
 		if ( ! $tmp || ! is_file( $tmp ) || ( ! $trusted && ! is_uploaded_file( $tmp ) ) ) {
-			throw new IngestException( 'ai2kit_upload_failed', __( 'The upload didn\'t finish.', 'ai2kit' ), __( 'Try again.', 'ai2kit' ) );
+			throw new IngestException( 'ai2kit_upload_failed', __( 'The upload didn\'t finish.', 'ai-html-2-element' ), __( 'Try again.', 'ai-html-2-element' ) );
 		}
 		$max = Settings::max_upload_bytes();
 		if ( $size > $max || filesize( $tmp ) > $max ) {
 			throw new IngestException(
 				'ai2kit_too_large',
 				/* translators: %d: size limit in megabytes. */
-				sprintf( __( 'This file is larger than %d MB.', 'ai2kit' ), (int) ( $max / MB_IN_BYTES ) ),
-				__( 'Remove large videos or unused files, or raise the limit with the ai2kit_max_upload_bytes filter.', 'ai2kit' ),
+				sprintf( __( 'This file is larger than %d MB.', 'ai-html-2-element' ), (int) ( $max / MB_IN_BYTES ) ),
+				__( 'Remove large videos or unused files, or raise the limit with the ai2kit_max_upload_bytes filter.', 'ai-html-2-element' ),
 				413
 			);
 		}
 
 		$ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 		if ( ! in_array( $ext, array( 'zip', 'html', 'htm' ), true ) ) {
-			throw new IngestException( 'ai2kit_bad_type', __( 'This file type isn\'t supported.', 'ai2kit' ), __( 'Upload an .html file or a .zip of your built site.', 'ai2kit' ), 415 );
+			throw new IngestException( 'ai2kit_bad_type', __( 'This file type isn\'t supported.', 'ai-html-2-element' ), __( 'Upload an .html file or a .zip of your built site.', 'ai-html-2-element' ), 415 );
 		}
 
 		$uuid = wp_generate_uuid4();
@@ -63,7 +63,7 @@ final class Jobs {
 			if ( 'zip' === $ext ) {
 				$head = (string) file_get_contents( $tmp, false, null, 0, 4 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 				if ( "PK\x03\x04" !== $head && "PK\x05\x06" !== $head ) {
-					throw new IngestException( 'ai2kit_bad_zip', __( 'This isn\'t a valid ZIP file.', 'ai2kit' ), __( 'Re-create the ZIP and try again.', 'ai2kit' ) );
+					throw new IngestException( 'ai2kit_bad_zip', __( 'This isn\'t a valid ZIP file.', 'ai-html-2-element' ), __( 'Re-create the ZIP and try again.', 'ai-html-2-element' ) );
 				}
 				$extracted = ( new ZipIngest() )->extract( $tmp, $dir );
 				$files     = $extracted['files'];
@@ -91,13 +91,13 @@ final class Jobs {
 	 */
 	public static function from_html( $html ) {
 		if ( strlen( $html ) > 5 * MB_IN_BYTES ) {
-			throw new IngestException( 'ai2kit_too_large', __( 'The pasted HTML is larger than 5 MB.', 'ai2kit' ), __( 'Save it as an .html file and upload that instead.', 'ai2kit' ), 413 );
+			throw new IngestException( 'ai2kit_too_large', __( 'The pasted HTML is larger than 5 MB.', 'ai-html-2-element' ), __( 'Save it as an .html file and upload that instead.', 'ai-html-2-element' ), 413 );
 		}
 		$uuid = wp_generate_uuid4();
 		$dir  = self::make_dir( $uuid );
 		file_put_contents( $dir . '/index.html', $html ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		try {
-			return self::finish( $uuid, $dir, array( 'index.html' ), array(), __( 'Pasted HTML', 'ai2kit' ) );
+			return self::finish( $uuid, $dir, array( 'index.html' ), array(), __( 'Pasted HTML', 'ai-html-2-element' ) );
 		} catch ( \Throwable $e ) {
 			Paths::remove_dir( $dir );
 			throw $e;
@@ -115,7 +115,7 @@ final class Jobs {
 		Paths::ensure_jobs_root();
 		$dir = Paths::job_dir( $uuid );
 		if ( ! wp_mkdir_p( $dir ) ) {
-			throw new IngestException( 'ai2kit_fs', __( 'We couldn\'t create a working folder in wp-content/uploads.', 'ai2kit' ), __( 'Check that the uploads folder is writable.', 'ai2kit' ), 500 );
+			throw new IngestException( 'ai2kit_fs', __( 'We couldn\'t create a working folder in wp-content/uploads.', 'ai-html-2-element' ), __( 'Check that the uploads folder is writable.', 'ai-html-2-element' ), 500 );
 		}
 		return $dir;
 	}
@@ -137,8 +137,8 @@ final class Jobs {
 			$has_package = (bool) preg_grep( '#(^|/)package\.json$#i', $files );
 			throw new IngestException(
 				'ai2kit_no_entry',
-				$has_package ? __( 'This ZIP is the project source, not the built site.', 'ai2kit' ) : __( 'This ZIP has no index.html.', 'ai2kit' ),
-				$has_package ? __( 'Run "npm run build -- --base=./" and upload the dist folder as a ZIP.', 'ai2kit' ) : __( 'Upload the built dist folder, not the source.', 'ai2kit' ),
+				$has_package ? __( 'This ZIP is the project source, not the built site.', 'ai-html-2-element' ) : __( 'This ZIP has no index.html.', 'ai-html-2-element' ),
+				$has_package ? __( 'Run "npm run build -- --base=./" and upload the dist folder as a ZIP.', 'ai-html-2-element' ) : __( 'Upload the built dist folder, not the source.', 'ai-html-2-element' ),
 				422
 			);
 		}
@@ -146,8 +146,8 @@ final class Jobs {
 		if ( ! current_user_can( 'unfiltered_html' ) && ZipIngest::has_scripts( $dir, $files ) ) {
 			throw new IngestException(
 				'ai2kit_scripts_not_allowed',
-				__( 'This site runs JavaScript, and your account isn\'t allowed to run scripts on this site.', 'ai2kit' ),
-				__( 'Ask an administrator (or a network super admin on multisite) to convert it.', 'ai2kit' ),
+				__( 'This site runs JavaScript, and your account isn\'t allowed to run scripts on this site.', 'ai-html-2-element' ),
+				__( 'Ask an administrator (or a network super admin on multisite) to convert it.', 'ai-html-2-element' ),
 				403
 			);
 		}
@@ -179,7 +179,7 @@ final class Jobs {
 			)
 		);
 		if ( ! $job ) {
-			throw new IngestException( 'ai2kit_db', __( 'We couldn\'t save this conversion.', 'ai2kit' ), __( 'Deactivate and reactivate Ai2Kit to repair its database table.', 'ai2kit' ), 500 );
+			throw new IngestException( 'ai2kit_db', __( 'We couldn\'t save this conversion.', 'ai-html-2-element' ), __( 'Deactivate and reactivate AI HTML 2 Element to repair its database table.', 'ai-html-2-element' ), 500 );
 		}
 
 		$view               = self::public_view( $job );

@@ -18,7 +18,7 @@ type Ai2kitSettings = {
 
 interface Window {
 	ai2kitConfig: {
-		screen: 'convert' | 'history' | 'settings' | 'help' | 'pro';
+		screen: 'convert' | 'history' | 'settings' | 'help';
 		restUrl: string;
 		nonce: string;
 		adminUrl: string;

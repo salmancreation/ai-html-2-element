@@ -8,7 +8,7 @@ import s from './convert.module.css';
 const ICONS: Record< PreflightCheck[ 'status' ], IconName > = { success: 'check', warning: 'alert', blocking: 'x' };
 
 export function PreflightList( { checks, onFix, fixing }: { checks: PreflightCheck[]; onFix: ( id: string ) => void; fixing: string | null } ) {
-	const LABELS: Record< PreflightCheck[ 'status' ], string > = { success: __( 'OK', 'ai2kit' ), warning: __( 'Warning', 'ai2kit' ), blocking: __( 'Blocking', 'ai2kit' ) };
+	const LABELS: Record< PreflightCheck[ 'status' ], string > = { success: __( 'OK', 'ai-html-2-element' ), warning: __( 'Warning', 'ai-html-2-element' ), blocking: __( 'Blocking', 'ai-html-2-element' ) };
 	return (
 		<ul className={ s.checks }>
 			{ checks.map( ( c ) => (
@@ -22,7 +22,7 @@ export function PreflightList( { checks, onFix, fixing }: { checks: PreflightChe
 					</span>
 					{ c.fix && (
 						<Button size="sm" variant="secondary" loading={ fixing === c.id } onClick={ () => onFix( c.id ) }>
-							{ c.fix.label || __( 'Fix', 'ai2kit' ) }
+							{ c.fix.label || __( 'Fix', 'ai-html-2-element' ) }
 						</Button>
 					) }
 				</li>

@@ -166,8 +166,8 @@ export function emit( analysis: Analysis, opts: EmitOptions = {} ): ConversionRe
 		if ( staticAccordion || patterns.includes( 'tabs' ) ) nativeStats.penalty += 10;
 		if ( patterns.includes( 'carousel' ) ) nativeStats.penalty += 5;
 		if ( staticAccordion ) nativeStats.warnings.push( 'Collapsed accordion answers couldn\'t be opened while converting, so they weren\'t captured. Add them in Elementor.' );
-		if ( patterns.includes( 'tabs' ) ) nativeStats.warnings.push( 'Only the open tab was captured. Pro maps tabs to a native Tabs widget.' );
-		if ( patterns.includes( 'carousel' ) ) nativeStats.warnings.push( 'Carousel slides are kept as static content. Pro maps carousels to a native carousel.' );
+		if ( patterns.includes( 'tabs' ) ) nativeStats.warnings.push( 'Only the open tab was captured. The other tabs are kept as static content.' );
+		if ( patterns.includes( 'carousel' ) ) nativeStats.warnings.push( 'Carousel slides are kept as static content.' );
 		const score = scoreSection( nativeStats );
 		reports.push( {
 			id: section.id,

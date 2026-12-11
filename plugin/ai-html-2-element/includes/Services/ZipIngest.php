@@ -90,17 +90,17 @@ final class ZipIngest {
 	 */
 	public function extract( $zip_path, $dest ) {
 		if ( ! class_exists( '\ZipArchive' ) ) {
-			throw new IngestException( 'ai2kit_no_zip', __( 'This server cannot open ZIP files (the PHP zip extension is missing).', 'ai2kit' ), __( 'Ask your host to enable the PHP "zip" extension, or upload a single HTML file instead.', 'ai2kit' ), 500 );
+			throw new IngestException( 'ai2kit_no_zip', __( 'This server cannot open ZIP files (the PHP zip extension is missing).', 'ai-html-2-element' ), __( 'Ask your host to enable the PHP "zip" extension, or upload a single HTML file instead.', 'ai-html-2-element' ), 500 );
 		}
 		$zip = new \ZipArchive();
 		if ( true !== $zip->open( $zip_path ) ) {
-			throw new IngestException( 'ai2kit_bad_zip', __( 'We couldn\'t open this ZIP file.', 'ai2kit' ), __( 'Re-create the ZIP and try again.', 'ai2kit' ) );
+			throw new IngestException( 'ai2kit_bad_zip', __( 'We couldn\'t open this ZIP file.', 'ai-html-2-element' ), __( 'Re-create the ZIP and try again.', 'ai-html-2-element' ) );
 		}
 
 		try {
 			$count = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive API.
 			if ( $count > $this->max_files ) {
-				throw new IngestException( 'ai2kit_too_many_files', sprintf( /* translators: 1: number of files in the ZIP, 2: maximum allowed. */ __( 'This ZIP has %1$d files; the limit is %2$d.', 'ai2kit' ), $count, $this->max_files ), __( 'Upload only the built site (the dist folder), not the whole project.', 'ai2kit' ) );
+				throw new IngestException( 'ai2kit_too_many_files', sprintf( /* translators: 1: number of files in the ZIP, 2: maximum allowed. */ __( 'This ZIP has %1$d files; the limit is %2$d.', 'ai-html-2-element' ), $count, $this->max_files ), __( 'Upload only the built site (the dist folder), not the whole project.', 'ai-html-2-element' ) );
 			}
 
 			// Pass 1: validate every entry before writing anything.
@@ -115,10 +115,10 @@ final class ZipIngest {
 				}
 				$path = self::safe_path( $name );
 				if ( null === $path ) {
-					throw new IngestException( 'ai2kit_zip_slip', __( 'This ZIP contains an unsafe file path.', 'ai2kit' ), __( 'Re-create the ZIP from the site folder and try again.', 'ai2kit' ) );
+					throw new IngestException( 'ai2kit_zip_slip', __( 'This ZIP contains an unsafe file path.', 'ai-html-2-element' ), __( 'Re-create the ZIP from the site folder and try again.', 'ai-html-2-element' ) );
 				}
 				if ( $this->is_symlink( $zip, $i ) ) {
-					throw new IngestException( 'ai2kit_zip_symlink', __( 'This ZIP contains a symbolic link, which isn\'t allowed.', 'ai2kit' ), __( 'Re-create the ZIP without links.', 'ai2kit' ) );
+					throw new IngestException( 'ai2kit_zip_symlink', __( 'This ZIP contains a symbolic link, which isn\'t allowed.', 'ai-html-2-element' ), __( 'Re-create the ZIP without links.', 'ai-html-2-element' ) );
 				}
 				$is_dir = '/' === substr( $name, -1 );
 				if ( ! $is_dir && preg_match( self::BLOCKED, $path ) ) {
@@ -127,7 +127,7 @@ final class ZipIngest {
 				}
 				$declared += (int) $stat['size'];
 				if ( $declared > $this->max_bytes ) {
-					throw new IngestException( 'ai2kit_zip_too_big', sprintf( /* translators: %d: size limit in megabytes. */ __( 'This ZIP unpacks to more than %d MB.', 'ai2kit' ), (int) ( $this->max_bytes / 1048576 ) ), __( 'Remove large videos or unused files and try again.', 'ai2kit' ) );
+					throw new IngestException( 'ai2kit_zip_too_big', sprintf( /* translators: %d: size limit in megabytes. */ __( 'This ZIP unpacks to more than %d MB.', 'ai-html-2-element' ), (int) ( $this->max_bytes / 1048576 ) ), __( 'Remove large videos or unused files and try again.', 'ai-html-2-element' ) );
 				}
 				$plan[] = array( $i, $path, $is_dir );
 			}
@@ -144,7 +144,7 @@ final class ZipIngest {
 				$this->mkdir( dirname( $target ) );
 				$in = $zip->getStream( $zip->getNameIndex( $i ) );
 				if ( ! $in ) {
-					throw new IngestException( 'ai2kit_bad_zip', __( 'A file in this ZIP couldn\'t be read.', 'ai2kit' ), __( 'Re-create the ZIP and try again.', 'ai2kit' ) );
+					throw new IngestException( 'ai2kit_bad_zip', __( 'A file in this ZIP couldn\'t be read.', 'ai-html-2-element' ), __( 'Re-create the ZIP and try again.', 'ai-html-2-element' ) );
 				}
 				$out = fopen( $target, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 				while ( ! feof( $in ) ) {
@@ -153,7 +153,7 @@ final class ZipIngest {
 					if ( $written > $this->max_bytes ) {
 						fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 						fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-						throw new IngestException( 'ai2kit_zip_too_big', sprintf( /* translators: %d: size limit in megabytes. */ __( 'This ZIP unpacks to more than %d MB.', 'ai2kit' ), (int) ( $this->max_bytes / 1048576 ) ), __( 'Remove large videos or unused files and try again.', 'ai2kit' ) );
+						throw new IngestException( 'ai2kit_zip_too_big', sprintf( /* translators: %d: size limit in megabytes. */ __( 'This ZIP unpacks to more than %d MB.', 'ai-html-2-element' ), (int) ( $this->max_bytes / 1048576 ) ), __( 'Remove large videos or unused files and try again.', 'ai-html-2-element' ) );
 					}
 					fwrite( $out, (string) $chunk ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 				}

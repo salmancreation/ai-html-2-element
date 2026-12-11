@@ -34,8 +34,8 @@ export function DropZone( { file, onFile, onPaste, error }: { file: File | null;
 					<strong>{ file.name }</strong>
 					<span>{ bytes( file.size ) }</span>
 				</span>
-				<Badge tone="neutral">{ kind === 'zip' ? __( 'ZIP', 'ai2kit' ) : __( 'HTML', 'ai2kit' ) }</Badge>
-				<Button variant="ghost" size="sm" icon="x" aria-label={ __( 'Remove file', 'ai2kit' ) } onClick={ () => onFile( null ) } />
+				<Badge tone="neutral">{ kind === 'zip' ? __( 'ZIP', 'ai-html-2-element' ) : __( 'HTML', 'ai-html-2-element' ) }</Badge>
+				<Button variant="ghost" size="sm" icon="x" aria-label={ __( 'Remove file', 'ai-html-2-element' ) } onClick={ () => onFile( null ) } />
 			</div>
 		);
 	}
@@ -68,29 +68,29 @@ export function DropZone( { file, onFile, onPaste, error }: { file: File | null;
 				<span className={ s.dzIcon }>
 					<Logo size={ 22 } />
 				</span>
-				<h2 className={ s.dzTitle }>{ __( 'Drop your site here', 'ai2kit' ) }</h2>
+				<h2 className={ s.dzTitle }>{ __( 'Drop your site here', 'ai-html-2-element' ) }</h2>
 				<p id="a2k-dz-help" className={ s.dzSub }>
-					{ __( 'HTML file, template ZIP, or built Lovable/Bolt/v0 folder (ZIP)', 'ai2kit' ) }
+					{ __( 'HTML file, template ZIP, or built Lovable/Bolt/v0 folder (ZIP)', 'ai-html-2-element' ) }
 					<br />
 					{ sprintf(
 						/* translators: %d: upload limit in megabytes. */
-						__( 'Up to %d MB. Your files stay on this site.', 'ai2kit' ),
+						__( 'Up to %d MB. Your files stay on this site.', 'ai-html-2-element' ),
 						maxMb
 					) }
 				</p>
 				<span className={ s.dzActions } onClick={ ( e ) => e.stopPropagation() } role="presentation">
 					<Button variant="secondary" icon="upload" onClick={ () => input.current?.click() }>
-						{ __( 'Choose file', 'ai2kit' ) }
+						{ __( 'Choose file', 'ai-html-2-element' ) }
 					</Button>
 					<Button variant="link" onClick={ onPaste }>
-						{ __( 'Paste HTML instead', 'ai2kit' ) }
+						{ __( 'Paste HTML instead', 'ai-html-2-element' ) }
 					</Button>
 				</span>
 				<input ref={ input } type="file" accept=".html,.htm,.zip,text/html,application/zip" hidden onChange={ ( e ) => accept( e.target.files?.[ 0 ] ) } />
 			</div>
 			{ ( error || shake ) && (
 				<p className={ s.inlineError } role="alert">
-					<Icon name="alert" size={ 14 } /> { error ?? __( 'Upload an .html file or a .zip of your built site.', 'ai2kit' ) }
+					<Icon name="alert" size={ 14 } /> { error ?? __( 'Upload an .html file or a .zip of your built site.', 'ai-html-2-element' ) }
 				</p>
 			) }
 		</div>

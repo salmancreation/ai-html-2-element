@@ -50,7 +50,7 @@ final class Validator {
 	 */
 	public function document( $doc ) {
 		if ( ! is_array( $doc ) || ! isset( $doc['content'] ) || ! is_array( $doc['content'] ) || ! $doc['content'] ) {
-			return new WP_Error( 'ai2kit_invalid_document', __( 'The converted page is empty or malformed.', 'ai2kit' ), array( 'status' => 400 ) );
+			return new WP_Error( 'ai2kit_invalid_document', __( 'The converted page is empty or malformed.', 'ai-html-2-element' ), array( 'status' => 400 ) );
 		}
 		$this->count = 0;
 		$this->ids   = array();
@@ -77,15 +77,15 @@ final class Validator {
 	 */
 	private function elements( array $elements, $depth ) {
 		if ( $depth > self::MAX_DEPTH ) {
-			return new WP_Error( 'ai2kit_too_deep', __( 'The converted page is nested too deeply.', 'ai2kit' ), array( 'status' => 400 ) );
+			return new WP_Error( 'ai2kit_too_deep', __( 'The converted page is nested too deeply.', 'ai-html-2-element' ), array( 'status' => 400 ) );
 		}
 		$out = array();
 		foreach ( $elements as $el ) {
 			if ( ++$this->count > self::MAX_ELEMENTS ) {
-				return new WP_Error( 'ai2kit_too_large', __( 'The converted page has too many elements.', 'ai2kit' ), array( 'status' => 400 ) );
+				return new WP_Error( 'ai2kit_too_large', __( 'The converted page has too many elements.', 'ai-html-2-element' ), array( 'status' => 400 ) );
 			}
 			if ( ! is_array( $el ) ) {
-				return new WP_Error( 'ai2kit_invalid_element', __( 'The converted page contains an invalid element.', 'ai2kit' ), array( 'status' => 400 ) );
+				return new WP_Error( 'ai2kit_invalid_element', __( 'The converted page contains an invalid element.', 'ai-html-2-element' ), array( 'status' => 400 ) );
 			}
 			$type = $el['elType'] ?? '';
 			if ( AtomicWriter::is_atomic( $el ) ) {
@@ -95,7 +95,7 @@ final class Validator {
 					return new WP_Error(
 						'ai2kit_invalid_element',
 						/* translators: %s: element type. */
-						sprintf( __( 'The converted page contains an unsupported element (%s).', 'ai2kit' ), sanitize_text_field( $name ) ),
+						sprintf( __( 'The converted page contains an unsupported element (%s).', 'ai-html-2-element' ), sanitize_text_field( $name ) ),
 						array( 'status' => 400 )
 					);
 				}
@@ -157,7 +157,7 @@ final class Validator {
 				return new WP_Error(
 					'ai2kit_invalid_element',
 					/* translators: %s: element type. */
-					sprintf( __( 'The converted page contains an unsupported element (%s).', 'ai2kit' ), sanitize_text_field( (string) ( $el['widgetType'] ?? $type ) ) ),
+					sprintf( __( 'The converted page contains an unsupported element (%s).', 'ai-html-2-element' ), sanitize_text_field( (string) ( $el['widgetType'] ?? $type ) ) ),
 					array( 'status' => 400 )
 				);
 			}

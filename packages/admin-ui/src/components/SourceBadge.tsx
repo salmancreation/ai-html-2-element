@@ -26,8 +26,8 @@ export function SourceBadge( { source }: { source: SourceInfo } ) {
 				{ `${ sourceLabel( source.type, source.label ) } · ${ Math.round( source.confidence * 100 ) }%` }
 			</button>
 			{ open && (
-				<span className={ s.evidence } role="dialog" aria-label={ __( 'Why we think so', 'ai2kit' ) }>
-					<strong>{ __( 'Why we think so', 'ai2kit' ) }</strong>
+				<span className={ s.evidence } role="dialog" aria-label={ __( 'Why we think so', 'ai-html-2-element' ) }>
+					<strong>{ __( 'Why we think so', 'ai-html-2-element' ) }</strong>
 					<ul>
 						{ source.evidence.map( ( e ) => (
 							<li key={ e }>{ evidenceText( e ) }</li>

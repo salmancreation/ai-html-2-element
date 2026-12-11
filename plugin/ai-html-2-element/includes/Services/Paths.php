@@ -17,23 +17,18 @@ final class Paths {
 	const UUID_RE = '/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/';
 
 	/**
+	 * Our folder in the uploads directory (the plugin slug).
+	 */
+	const UPLOADS_FOLDER = 'ai-html-2-element';
+
+	/**
 	 * Absolute path of the jobs root, without trailing slash.
 	 *
 	 * @return string
 	 */
 	public static function jobs_root() {
 		$uploads = wp_upload_dir( null, false );
-		return untrailingslashit( $uploads['basedir'] ) . '/ai2kit/jobs';
-	}
-
-	/**
-	 * Public URL of the jobs root, without trailing slash.
-	 *
-	 * @return string
-	 */
-	public static function jobs_url() {
-		$uploads = wp_upload_dir( null, false );
-		return untrailingslashit( set_url_scheme( $uploads['baseurl'] ) ) . '/ai2kit/jobs';
+		return untrailingslashit( $uploads['basedir'] ) . '/' . self::UPLOADS_FOLDER . '/jobs';
 	}
 
 	/**
@@ -48,14 +43,16 @@ final class Paths {
 	}
 
 	/**
-	 * Job URL.
+	 * Job URL. Job files are never served from the uploads folder (it denies direct
+	 * access): an administrator's browser loads them through Preview, which checks
+	 * the login.
 	 *
 	 * @param string $uuid Job UUID.
 	 * @return string
 	 */
 	public static function job_url( $uuid ) {
 		self::assert_uuid( $uuid );
-		return self::jobs_url() . '/' . $uuid;
+		return untrailingslashit( rest_url( Preview::ROUTE_BASE . '/' . $uuid ) );
 	}
 
 	/**
@@ -72,7 +69,7 @@ final class Paths {
 	}
 
 	/**
-	 * Create the jobs root with an index guard and PHP-deny rules.
+	 * Create the jobs root with index guards and deny-all rules.
 	 *
 	 * @return bool
 	 */
@@ -95,23 +92,22 @@ final class Paths {
 	}
 
 	/**
-	 * Apache rules: never execute scripts, never list directories.
+	 * Apache rules: no direct access at all (files are served by Preview to
+	 * administrators only), never execute scripts, never list directories.
 	 *
 	 * @return string
 	 */
 	public static function htaccess_rules() {
 		return <<<'HT'
-# Ai2Kit job files are static. Never execute scripts here.
+# Uploaded sites are private: they are served to administrators by the plugin, never directly.
 Options -Indexes -ExecCGI
-<FilesMatch "\.(?i:php\d?|phtml|phar|pht|phps|cgi|pl|py|sh|asp|aspx|jsp)$">
-	<IfModule mod_authz_core.c>
-		Require all denied
-	</IfModule>
-	<IfModule !mod_authz_core.c>
-		Order allow,deny
-		Deny from all
-	</IfModule>
-</FilesMatch>
+<IfModule mod_authz_core.c>
+	Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+	Order allow,deny
+	Deny from all
+</IfModule>
 <IfModule mod_php.c>
 	php_flag engine off
 </IfModule>

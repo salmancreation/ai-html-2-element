@@ -244,38 +244,6 @@ export function Tooltip( { content, children }: { content: ReactNode; children: 
 	);
 }
 
-/* ---------------- Upsell chip (never auto-opens a modal) ---------------- */
-
-export function UpsellChip( { children, detail }: { children: ReactNode; detail: string } ) {
-	const [ open, setOpen ] = useState( false );
-	const ref = useRef< HTMLSpanElement >( null );
-	useEffect( () => {
-		if ( ! open ) return;
-		const close = ( e: MouseEvent | KeyboardEvent ): void => {
-			if ( e instanceof KeyboardEvent ? e.key === 'Escape' : ! ref.current?.contains( e.target as Node ) ) setOpen( false );
-		};
-		document.addEventListener( 'mousedown', close );
-		document.addEventListener( 'keydown', close );
-		return () => {
-			document.removeEventListener( 'mousedown', close );
-			document.removeEventListener( 'keydown', close );
-		};
-	}, [ open ] );
-	return (
-		<span className={ s.upsellWrap } ref={ ref }>
-			<button type="button" className={ s.upsell } onClick={ () => setOpen( ! open ) } aria-expanded={ open }>
-				<span className={ s.proTag }>PRO</span>
-				{ children }
-			</button>
-			{ open && (
-				<span className={ s.popover } role="dialog" aria-label={ __( 'About Ai2Kit Pro', 'ai2kit' ) }>
-					{ detail }
-				</span>
-			) }
-		</span>
-	);
-}
-
 /* ---------------- Modal ---------------- */
 
 export function Modal( { title, children, onClose, footer }: { title: string; children: ReactNode; onClose: () => void; footer?: ReactNode } ) {
@@ -354,7 +322,7 @@ function ToastItem( { toast, onDone }: { toast: Toast; onDone: () => void } ) {
 	return (
 		<div className={ cx( s.toast, s[ `toast-${ toast.tone }` ] ) } role="status" onMouseEnter={ () => setPaused( true ) } onMouseLeave={ () => setPaused( false ) }>
 			<span>{ toast.text }</span>
-			<button type="button" className={ s.toastClose } onClick={ onDone } aria-label={ __( 'Dismiss', 'ai2kit' ) }>
+			<button type="button" className={ s.toastClose } onClick={ onDone } aria-label={ __( 'Dismiss', 'ai-html-2-element' ) }>
 				<Icon name="x" size={ 14 } />
 			</button>
 		</div>
@@ -394,7 +362,7 @@ export function CodeBlock( { text }: { text: string } ) {
 					} );
 				} }
 			>
-				<Icon name={ copied ? 'check' : 'copy' } size={ 14 } /> { copied ? __( 'Copied', 'ai2kit' ) : __( 'Copy', 'ai2kit' ) }
+				<Icon name={ copied ? 'check' : 'copy' } size={ 14 } /> { copied ? __( 'Copied', 'ai-html-2-element' ) : __( 'Copy', 'ai-html-2-element' ) }
 			</button>
 			<pre>{ text }</pre>
 		</div>
@@ -418,7 +386,7 @@ export function ErrorNotice( { title, why, next, details }: { title: string; why
 							navigator.clipboard?.writeText( details );
 						} }
 					>
-						{ __( 'Copy details', 'ai2kit' ) }
+						{ __( 'Copy details', 'ai-html-2-element' ) }
 					</Button>
 				) }
 			</div>

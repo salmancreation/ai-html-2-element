@@ -83,19 +83,19 @@ export async function runConversion( iframe: HTMLIFrameElement, entryUrl: string
 	const win = await loadFrame( iframe, entryUrl, signal );
 	const doc = win.document;
 	/* translators: %s: URL of the uploaded page. */
-	onLog( sprintf( __( 'Loaded %s', 'ai2kit' ), entryUrl ) );
+	onLog( sprintf( __( 'Loaded %s', 'ai-html-2-element' ), entryUrl ) );
 	const stable = await waitForStable( win, { quietMs: 500, timeoutMs: 15000 } );
 	onLog(
 		stable.timedOut
-			? __( 'Render did not settle within 15 s; capturing anyway.', 'ai2kit' )
-			: /* translators: %d: milliseconds. */ sprintf( __( 'Render settled in %d ms.', 'ai2kit' ), stable.ms )
+			? __( 'Render did not settle within 15 s; capturing anyway.', 'ai-html-2-element' )
+			: /* translators: %d: milliseconds. */ sprintf( __( 'Render settled in %d ms.', 'ai-html-2-element' ), stable.ms )
 	);
 	check();
 	await scrollThrough( win );
 	injectSettleStyles( doc );
 	await waitForStable( win, { quietMs: 300, timeoutMs: 4000 } );
 	if ( ! doc.body || ! doc.body.innerText.trim() ) {
-		throw new Error( __( 'The page rendered no visible content. If this is a React build, make sure you uploaded the built dist folder.', 'ai2kit' ) );
+		throw new Error( __( 'The page rendered no visible content. If this is a React build, make sure you uploaded the built dist folder.', 'ai-html-2-element' ) );
 	}
 	onStage( 'render', 'done' );
 	check();
@@ -111,9 +111,9 @@ export async function runConversion( iframe: HTMLIFrameElement, entryUrl: string
 	};
 	const capture = await captureAll( { doc, win }, resize, DEFAULT_VIEWPORT, ( bp: Breakpoint ) => {
 		onStage( 'capture', 'active', bp );
-		const bpName = { desktop: __( 'desktop', 'ai2kit' ), tablet: __( 'tablet', 'ai2kit' ), mobile: __( 'mobile', 'ai2kit' ) }[ bp ];
+		const bpName = { desktop: __( 'desktop', 'ai-html-2-element' ), tablet: __( 'tablet', 'ai-html-2-element' ), mobile: __( 'mobile', 'ai-html-2-element' ) }[ bp ];
 		/* translators: 1: breakpoint name (desktop, tablet, mobile), 2: width in pixels. */
-		onLog( sprintf( __( 'Capturing %1$s (%2$dpx)', 'ai2kit' ), bpName, DEFAULT_VIEWPORT[ bp ] ) );
+		onLog( sprintf( __( 'Capturing %1$s (%2$dpx)', 'ai-html-2-element' ), bpName, DEFAULT_VIEWPORT[ bp ] ) );
 	} );
 	onStage( 'capture', 'done' );
 	// Exposed for the e2e harness, which saves real captures as engine test fixtures.
@@ -127,7 +127,7 @@ export async function runConversion( iframe: HTMLIFrameElement, entryUrl: string
 	onLog(
 		sprintf(
 			/* translators: 1: number of sections, 2: their names. */
-			_n( 'Found %1$d section: %2$s', 'Found %1$d sections: %2$s', analysis.sections.length, 'ai2kit' ),
+			_n( 'Found %1$d section: %2$s', 'Found %1$d sections: %2$s', analysis.sections.length, 'ai-html-2-element' ),
 			analysis.sections.length,
 			analysis.sections.map( ( s ) => sectionLabel( s.label ?? '' ) ).join( ', ' )
 		)
@@ -141,7 +141,7 @@ export async function runConversion( iframe: HTMLIFrameElement, entryUrl: string
 	onLog(
 		sprintf(
 			/* translators: 1: number of colors, 2: number of fonts. */
-			__( 'Design tokens: %1$d colors, %2$d fonts', 'ai2kit' ),
+			__( 'Design tokens: %1$d colors, %2$d fonts', 'ai-html-2-element' ),
 			analysis.tokens.colors.length,
 			analysis.tokens.fonts.length
 		)
@@ -162,9 +162,9 @@ export async function runConversion( iframe: HTMLIFrameElement, entryUrl: string
 	onLog(
 		sprintf(
 			/* translators: 1: number of sections, 2: output format, 3: overall match in percent. */
-			__( 'Built %1$d sections as %2$s · overall %3$d%%', 'ai2kit' ),
+			__( 'Built %1$d sections as %2$s · overall %3$d%%', 'ai-html-2-element' ),
 			result.document.content.length,
-			format === 'v4' ? __( 'atomic (v4) elements', 'ai2kit' ) : __( 'containers + widgets (v3)', 'ai2kit' ),
+			format === 'v4' ? __( 'atomic (v4) elements', 'ai-html-2-element' ) : __( 'containers + widgets (v3)', 'ai-html-2-element' ),
 			result.overall
 		)
 	);

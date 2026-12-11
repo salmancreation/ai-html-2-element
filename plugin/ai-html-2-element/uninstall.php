@@ -9,7 +9,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 /**
- * Remove Ai2Kit data for the current site.
+ * Remove AI HTML 2 Element data for the current site.
  *
  * @return void
  */
@@ -23,7 +23,7 @@ function ai2kit_uninstall_site() {
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'ai2kit_jobs' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 
 	$uploads = wp_upload_dir( null, false );
-	$root    = trailingslashit( $uploads['basedir'] ) . 'ai2kit';
+	$root    = trailingslashit( $uploads['basedir'] ) . 'ai-html-2-element';
 	if ( is_dir( $root ) ) {
 		$items = new RecursiveIteratorIterator(
 			new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ),

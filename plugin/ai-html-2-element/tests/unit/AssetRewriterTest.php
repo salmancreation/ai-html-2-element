@@ -53,6 +53,24 @@ final class AssetRewriterTest extends TestCase {
 		$this->assertSame( '.a{background:url("' . self::URL . '/assets/hero.png")} .b{background:url(data:x)}', $rw->rewrite_css( '.a{background:url("/assets/hero.png")} .b{background:url(data:x)}' ) );
 	}
 
+	public function test_rewrites_relative_css_urls_from_the_stylesheet_folder() {
+		$rw  = new AssetRewriter( $this->dir, self::URL );
+		$out = $rw->rewrite_css( '.a{background:url(../img/logo.svg)} .b{background:url("hero.png?v=2")} .c{background:url(../../../etc/x.png)} .d{background:url(#f)}', 'assets' );
+		$this->assertStringContainsString( 'url(' . self::URL . '/img/logo.svg)', $out );
+		$this->assertStringContainsString( 'url("' . self::URL . '/assets/hero.png?v=2")', $out );
+		$this->assertStringContainsString( 'url(../../../etc/x.png)', $out, 'never above the build root' );
+		$this->assertStringContainsString( 'url(#f)', $out );
+	}
+
+	public function test_rewrites_relative_js_literals_that_name_existing_files() {
+		$rw  = new AssetRewriter( $this->dir, self::URL );
+		$out = $rw->rewrite_js( 'import("./index-a1.js");const x="./nope.js";const y="../img/logo.svg";', 'assets' );
+		$this->assertStringContainsString( 'import("' . self::URL . '/assets/index-a1.js")', $out );
+		$this->assertStringContainsString( '"./nope.js"', $out );
+		$this->assertStringContainsString( '"' . self::URL . '/img/logo.svg"', $out );
+		$this->assertSame( array(), $rw->missing, 'relative strings that name no file are not reported' );
+	}
+
 	public function test_rewrites_js_literals_and_vite_preload_base() {
 		$rw  = new AssetRewriter( $this->dir, self::URL );
 		$out = $rw->rewrite_js( 'const a="/lovable-uploads/team photo.jpg";const b=\'/assets/hero.png\';const r="/pricing";const Xe=function(e){return"/"+e};' );

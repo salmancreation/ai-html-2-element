@@ -26,14 +26,14 @@ final class Importer {
 	 */
 	public function run( array $job, array $params ) {
 		if ( ! Plugin::elementor_ready() ) {
-			return new WP_Error( 'ai2kit_no_elementor', __( 'Elementor is not active.', 'ai2kit' ), array( 'status' => 409 ) );
+			return new WP_Error( 'ai2kit_no_elementor', __( 'Elementor is not active.', 'ai-html-2-element' ), array( 'status' => 409 ) );
 		}
 		if ( ! Preflight::container_active() ) {
-			return new WP_Error( 'ai2kit_flexbox_off', __( 'Flexbox Container is off, so imported pages would render blank.', 'ai2kit' ), array( 'status' => 409 ) );
+			return new WP_Error( 'ai2kit_flexbox_off', __( 'Flexbox Container is off, so imported pages would render blank.', 'ai-html-2-element' ), array( 'status' => 409 ) );
 		}
 
 		if ( ! KitWriter::ensure_kit() ) {
-			return new WP_Error( 'ai2kit_no_kit', __( 'Elementor\'s site settings (kit) are missing and couldn\'t be recreated.', 'ai2kit' ), array( 'status' => 500 ) );
+			return new WP_Error( 'ai2kit_no_kit', __( 'Elementor\'s site settings (kit) are missing and couldn\'t be recreated.', 'ai-html-2-element' ), array( 'status' => 500 ) );
 		}
 
 		$doc = ( new Validator() )->document( $params['document'] ?? null );
@@ -57,7 +57,7 @@ final class Importer {
 				foreach ( $media->created as $id ) {
 					wp_delete_attachment( $id, true );
 				}
-				return new WP_Error( 'ai2kit_no_atomic', __( 'Elementor v4 output needs Elementor 4 with the Atomic editor turned on. Choose classic widgets (v3) instead.', 'ai2kit' ), array( 'status' => 409 ) );
+				return new WP_Error( 'ai2kit_no_atomic', __( 'Elementor v4 output needs Elementor 4 with the Atomic editor turned on. Choose classic widgets (v3) instead.', 'ai-html-2-element' ), array( 'status' => 409 ) );
 			}
 			$atomic          = new AtomicWriter();
 			$elements        = $atomic->build( $elements );
@@ -101,34 +101,34 @@ final class Importer {
 			$checks[] = array(
 				'type' => 'fallback',
 				/* translators: %d: number of blocks kept as HTML. */
-				'text' => sprintf( _n( '%d block was kept as HTML — review it in Elementor.', '%d blocks were kept as HTML — review them in Elementor.', $fallbacks, 'ai2kit' ), $fallbacks ),
+				'text' => sprintf( _n( '%d block was kept as HTML — review it in Elementor.', '%d blocks were kept as HTML — review them in Elementor.', $fallbacks, 'ai-html-2-element' ), $fallbacks ),
 			);
 		}
 		if ( $this->has_form( $elements ) ) {
 			$checks[] = array(
 				'type' => 'form',
-				'text' => __( 'A form was kept as HTML. Connect it to an email address or a form plugin before going live.', 'ai2kit' ),
+				'text' => __( 'A form was kept as HTML. Connect it to an email address or a form plugin before going live.', 'ai-html-2-element' ),
 			);
 		}
 		if ( $residual_rules > 0 ) {
 			$checks[] = array(
 				'type' => 'residual',
 				/* translators: %d: number of CSS rules. */
-				'text' => sprintf( _n( '%d style no Elementor control covers (like gradient text) was kept as CSS scoped to this page.', '%d styles no Elementor control covers (like gradient text or rotation) were kept as CSS scoped to this page.', $residual_rules, 'ai2kit' ), $residual_rules ),
+				'text' => sprintf( _n( '%d style no Elementor control covers (like gradient text) was kept as CSS scoped to this page.', '%d styles no Elementor control covers (like gradient text or rotation) were kept as CSS scoped to this page.', $residual_rules, 'ai-html-2-element' ), $residual_rules ),
 			);
 		}
 		if ( $media->icon_fallbacks ) {
 			$checks[] = array(
 				'type' => 'icons',
 				/* translators: %d: number of icons. */
-				'text' => sprintf( _n( '%d icon couldn\'t be imported as SVG and uses the closest Font Awesome icon instead.', '%d icons couldn\'t be imported as SVG and use the closest Font Awesome icon instead.', $media->icon_fallbacks, 'ai2kit' ), $media->icon_fallbacks ),
+				'text' => sprintf( _n( '%d icon couldn\'t be imported as SVG and uses the closest Font Awesome icon instead.', '%d icons couldn\'t be imported as SVG and use the closest Font Awesome icon instead.', $media->icon_fallbacks, 'ai-html-2-element' ), $media->icon_fallbacks ),
 			);
 		}
 		if ( $media->failed ) {
 			$checks[] = array(
 				'type' => 'media',
 				/* translators: %d: number of images. */
-				'text' => sprintf( _n( '%d image couldn\'t be imported and still points to its original address.', '%d images couldn\'t be imported and still point to their original addresses.', count( $media->failed ), 'ai2kit' ), count( $media->failed ) ),
+				'text' => sprintf( _n( '%d image couldn\'t be imported and still points to its original address.', '%d images couldn\'t be imported and still point to their original addresses.', count( $media->failed ), 'ai-html-2-element' ), count( $media->failed ) ),
 			);
 		}
 

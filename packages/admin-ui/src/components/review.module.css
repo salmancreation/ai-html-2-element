@@ -30,7 +30,6 @@
 .warnList { margin: 0; display: flex; flex-direction: column; gap: var(--a2k-space-1); font-size: var(--a2k-text-sm); }
 .warnList li { display: flex; gap: var(--a2k-space-2); margin: 0; }
 .warnList svg { color: var(--a2k-status-warning-fg); flex: none; margin-top: 3px; }
-.hints { display: flex; gap: var(--a2k-space-2); margin-top: var(--a2k-space-3); flex-wrap: wrap; }
 
 /* Compare (§5.8) */
 .compare { background: var(--a2k-bg-surface); border: var(--a2k-border-width) solid var(--a2k-border-default); border-radius: var(--a2k-radius-lg); overflow: hidden; }

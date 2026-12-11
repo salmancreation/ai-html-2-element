@@ -9,7 +9,7 @@
  * the POT), or placeholders (%s, %d, %1$s …) differ from the source — a
  * mismatch would break sprintf at runtime.
  *
- * Output: translations/ai2kit-<locale>.po — for import into
+ * Output: translations/ai-html-2-element-<locale>.po — for import into
  * translate.wordpress.org once the plugin is approved (wp.org language packs
  * then deliver it; the plugin doesn't load bundled translations).
  */
@@ -25,7 +25,7 @@ if ( ! locale ) {
 }
 const PLURAL_FORMS = { bn_BD: 'nplurals=2; plural=(n != 1);' };
 
-const pot = readFileSync( resolve( root, 'plugin/ai2kit/languages/ai2kit.pot' ), 'utf8' );
+const pot = readFileSync( resolve( root, 'plugin/ai-html-2-element/languages/ai-html-2-element.pot' ), 'utf8' );
 const map = JSON.parse( readFileSync( resolve( root, `scripts/i18n/${ locale }.json` ), 'utf8' ) );
 
 const unquote = ( block ) => ( block.match( /"((?:[^"\\]|\\.)*)"/g ) ?? [] ).map( ( q ) => JSON.parse( q ) ).join( '' );
@@ -83,7 +83,7 @@ if ( problems.length ) {
 	console.error( problems.map( ( p ) => `✗ ${ p }` ).join( '\n' ) );
 	process.exit( 1 );
 }
-const file = resolve( root, `translations/ai2kit-${ locale }.po` );
+const file = resolve( root, `translations/ai-html-2-element-${ locale }.po` );
 mkdirSync( dirname( file ), { recursive: true } );
 writeFileSync( file, out.join( '\n\n' ) + '\n' );
-console.log( `✓ ${ entries.length } strings → translations/ai2kit-${ locale }.po` );
+console.log( `✓ ${ entries.length } strings → translations/ai-html-2-element-${ locale }.po` );

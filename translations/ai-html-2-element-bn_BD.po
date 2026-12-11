@@ -2,52 +2,47 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ai2Kit – AI Website to Elementor Converter 0.3.0\n"
-"Report-Msgid-Bugs-To: https://github.com/salmancreation/Ai2Kit/issues\n"
+"Project-Id-Version: AI HTML 2 Element – Website Converter for Elementor 0.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-html-2-element\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Bengali (Bangladesh)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-29T20:07:21+00:00\n"
+"POT-Creation-Date: 2026-12-11T19:33:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: ai2kit\n"
+"X-Domain: ai-html-2-element\n"
 "Language: bn_BD\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: ai2kit.php
-msgid "Ai2Kit – AI Website to Elementor Converter"
-msgstr "Ai2Kit – AI ওয়েবসাইট থেকে Elementor কনভার্টার"
-
-#. Plugin URI of the plugin
-#: ai2kit.php
-msgid "https://ai2kit.com"
-msgstr "https://ai2kit.com"
+#: ai-html-2-element.php
+msgid "AI HTML 2 Element – Website Converter for Elementor"
+msgstr "AI HTML 2 Element – Elementor-এর জন্য ওয়েবসাইট কনভার্টার"
 
 #. Description of the plugin
-#: ai2kit.php
+#: ai-html-2-element.php
 msgid "Convert AI-built sites (Lovable, Bolt, v0, Gemini, HTML templates) into editable Elementor pages — locally, inside wp-admin."
 msgstr "AI দিয়ে বানানো সাইট (Lovable, Bolt, v0, Gemini, HTML টেমপ্লেট) এডিটযোগ্য Elementor পেজে কনভার্ট করুন — লোকালি, wp-admin-এর ভেতরেই।"
 
 #. Author of the plugin
-#: ai2kit.php
+#: ai-html-2-element.php
 msgid "ModinaTheme"
 msgstr "ModinaTheme"
 
 #. Author URI of the plugin
-#: ai2kit.php
+#: ai-html-2-element.php
 msgid "https://modinatheme.com"
 msgstr "https://modinatheme.com"
 
 #: includes/Admin/Menu.php:59
 #: build/index.js:26
-msgid "Ai2Kit"
-msgstr "Ai2Kit"
+msgid "AI HTML 2 Element"
+msgstr "AI HTML 2 Element"
 
 #: includes/Admin/Menu.php:60
-#: includes/Admin/Menu.php:158
+#: includes/Admin/Menu.php:156
 #: build/index.js:43
 msgid "Convert"
 msgstr "কনভার্ট"
@@ -67,35 +62,31 @@ msgstr "সেটিংস"
 msgid "Help"
 msgstr "সাহায্য"
 
-#: includes/Admin/Menu.php:64
-msgid "Go Pro"
-msgstr "Pro নিন"
+#: includes/Admin/Menu.php:95
+msgid "The AI HTML 2 Element admin app has not been built yet. Run the build and reload this page."
+msgstr "AI HTML 2 Element অ্যাডমিন অ্যাপ এখনো বিল্ড করা হয়নি। বিল্ড চালিয়ে পেজটি রিলোড করুন।"
 
 #: includes/Admin/Menu.php:97
-msgid "The Ai2Kit admin app has not been built yet. Run the build and reload this page."
-msgstr "Ai2Kit অ্যাডমিন অ্যাপ এখনো বিল্ড করা হয়নি। বিল্ড চালিয়ে পেজটি রিলোড করুন।"
+msgid "AI HTML 2 Element needs JavaScript to convert pages."
+msgstr "পেজ কনভার্ট করতে AI HTML 2 Element-এর JavaScript প্রয়োজন।"
 
-#: includes/Admin/Menu.php:99
-msgid "Ai2Kit needs JavaScript to convert pages."
-msgstr "পেজ কনভার্ট করতে Ai2Kit-এর JavaScript প্রয়োজন।"
-
-#: includes/Rest/Routes.php:170
+#: includes/Rest/Routes.php:172
 msgid "Choose a file or paste some HTML to convert."
 msgstr "কনভার্ট করতে একটি ফাইল বেছে নিন বা HTML পেস্ট করুন।"
 
-#: includes/Rest/Routes.php:206
-#: includes/Rest/Routes.php:220
-#: includes/Rest/Routes.php:235
-#: includes/Rest/Routes.php:257
-#: includes/Rest/Routes.php:271
+#: includes/Rest/Routes.php:208
+#: includes/Rest/Routes.php:222
+#: includes/Rest/Routes.php:237
+#: includes/Rest/Routes.php:259
+#: includes/Rest/Routes.php:273
 msgid "This conversion no longer exists."
 msgstr "এই কনভার্সনটি আর নেই।"
 
-#: includes/Rest/Routes.php:238
+#: includes/Rest/Routes.php:240
 msgid "This conversion was already imported. Start a new one to import again."
 msgstr "এই কনভার্সনটি আগেই ইমপোর্ট করা হয়েছে। আবার ইমপোর্ট করতে নতুন একটি শুরু করুন।"
 
-#: includes/Rest/Routes.php:274
+#: includes/Rest/Routes.php:276
 msgid "Only imported conversions can be undone."
 msgstr "শুধু ইমপোর্ট করা কনভার্সনই আনডু করা যায়।"
 
@@ -256,8 +247,8 @@ msgid "We couldn't save this conversion."
 msgstr "এই কনভার্সনটি সেভ করা যায়নি।"
 
 #: includes/Services/Jobs.php:182
-msgid "Deactivate and reactivate Ai2Kit to repair its database table."
-msgstr "ডাটাবেস টেবিল ঠিক করতে Ai2Kit একবার নিষ্ক্রিয় করে আবার সক্রিয় করুন।"
+msgid "Deactivate and reactivate AI HTML 2 Element to repair its database table."
+msgstr "ডাটাবেস টেবিল ঠিক করতে AI HTML 2 Element একবার নিষ্ক্রিয় করে আবার সক্রিয় করুন।"
 
 #: includes/Services/Preflight.php:58
 msgid "Elementor is not active"
@@ -337,8 +328,8 @@ msgid "Elementor Free"
 msgstr "Elementor ফ্রি"
 
 #: includes/Services/Preflight.php:90
-msgid "Everything Ai2Kit Free does works without Elementor Pro."
-msgstr "Ai2Kit ফ্রি-এর সবকিছুই Elementor Pro ছাড়া কাজ করে।"
+msgid "Everything AI HTML 2 Element does works without Elementor Pro."
+msgstr "AI HTML 2 Element-এর সবকিছুই Elementor Pro ছাড়া কাজ করে।"
 
 #: includes/Services/Preflight.php:95
 msgid "ZIP uploads are unavailable"
@@ -392,6 +383,14 @@ msgstr "আপনি সাধারণ HTML কনভার্ট করতে 
 #: includes/Services/Preflight.php:140
 msgid "This check has no automatic fix."
 msgstr "এই চেকের কোনো স্বয়ংক্রিয় সমাধান নেই।"
+
+#: includes/Services/Preview.php:116
+msgid "Sorry, you are not allowed to view this file."
+msgstr "দুঃখিত, এই ফাইলটি দেখার অনুমতি আপনার নেই।"
+
+#: includes/Services/Preview.php:128
+msgid "File not found."
+msgstr "ফাইলটি পাওয়া যায়নি।"
 
 #: includes/Services/Validator.php:53
 msgid "The converted page is empty or malformed."
@@ -473,11 +472,6 @@ msgid "A file in this ZIP couldn't be read."
 msgstr "এই ZIP-এর একটি ফাইল পড়া যায়নি।"
 
 #: build/index.js:1
-msgid "About Ai2Kit Pro"
-msgstr "Ai2Kit Pro সম্পর্কে"
-
-#: build/index.js:1
-#: build/index.js:37
 msgid "Dismiss"
 msgstr "বন্ধ করুন"
 
@@ -657,8 +651,8 @@ msgid "embedded frame"
 msgstr "এমবেড করা ফ্রেম"
 
 #: build/index.js:24
-msgid "forms need Pro to map natively"
-msgstr "ফর্মকে নেটিভ করতে Pro লাগবে"
+msgid "forms are not converted"
+msgstr "ফর্ম কনভার্ট করা হয় না"
 
 #: build/index.js:24
 msgid "switched to HTML in review"
@@ -681,28 +675,16 @@ msgid "Collapsed accordion answers couldn't be opened while converting, so they 
 msgstr "কনভার্ট করার সময় বন্ধ থাকা অ্যাকর্ডিয়নের উত্তরগুলো খোলা যায়নি, তাই সেগুলো নেওয়া যায়নি। Elementor-এ যোগ করে নিন।"
 
 #: build/index.js:24
-msgid "Only the open tab was captured. Pro maps tabs to a native Tabs widget."
-msgstr "শুধু খোলা ট্যাবটি নেওয়া হয়েছে। Pro ট্যাবগুলোকে নেটিভ Tabs উইজেটে রূপান্তর করে।"
+msgid "Only the open tab was captured. The other tabs are kept as static content."
+msgstr "শুধু খোলা ট্যাবটি ক্যাপচার করা হয়েছে। বাকি ট্যাবগুলো স্থির কনটেন্ট হিসেবে রাখা হয়েছে।"
 
 #: build/index.js:24
-msgid "Carousel slides are kept as static content. Pro maps carousels to a native carousel."
-msgstr "ক্যারোসেলের স্লাইডগুলো স্থির কনটেন্ট হিসেবে রাখা হয়েছে। Pro ক্যারোসেলকে নেটিভ ক্যারোসেলে রূপান্তর করে।"
+msgid "Carousel slides are kept as static content."
+msgstr "ক্যারোসেলের স্লাইডগুলো স্থির কনটেন্ট হিসেবে রাখা হয়েছে।"
 
 #: build/index.js:24
 msgid "Custom icon uploaded as SVG."
 msgstr "কাস্টম আইকন SVG হিসেবে আপলোড করা হয়েছে।"
-
-#: build/index.js:24
-msgid "Pro: map as Tabs"
-msgstr "Pro: Tabs হিসেবে"
-
-#: build/index.js:24
-msgid "Pro: map as Carousel"
-msgstr "Pro: ক্যারোসেল হিসেবে"
-
-#: build/index.js:24
-msgid "Pro: map as Popup"
-msgstr "Pro: পপআপ হিসেবে"
 
 #. translators: %d: number of inline scripts.
 #: build/index.js:25
@@ -799,10 +781,6 @@ msgstr "পুনরাবৃত্ত কার্ড"
 #: build/index.js:26
 msgid "Docs"
 msgstr "ডকস"
-
-#: build/index.js:26
-msgid "Pro"
-msgstr "Pro"
 
 #. translators: %d: number of notices from WordPress and other plugins.
 #: build/index.js:27
@@ -1037,10 +1015,6 @@ msgid "None — every block mapped to an Elementor widget."
 msgstr "কিছু নেই — প্রতিটি ব্লক একটি Elementor উইজেটে রূপান্তরিত হয়েছে।"
 
 #: build/index.js:31
-msgid "Ai2Kit Pro maps tabs, carousels and popups to native Elementor widgets. In Free they are kept as static, editable content."
-msgstr "Ai2Kit Pro ট্যাব, ক্যারোসেল ও পপআপকে নেটিভ Elementor উইজেটে রূপান্তর করে। ফ্রি ভার্সনে এগুলো স্থির, এডিটযোগ্য কনটেন্ট হিসেবে থাকে।"
-
-#: build/index.js:31
 msgid "Compare mode"
 msgstr "তুলনার ধরন"
 
@@ -1241,18 +1215,6 @@ msgid "Undo this import"
 msgstr "এই ইমপোর্ট আনডু করুন"
 
 #: build/index.js:37
-msgid "Convert all pages at once with Pro."
-msgstr "Pro দিয়ে সব পেজ একবারে কনভার্ট করুন।"
-
-#: build/index.js:37
-msgid "Multi-route conversion, header and footer templates, menus, and native tabs and carousels."
-msgstr "একাধিক পেজ একসাথে কনভার্ট, হেডার ও ফুটার টেমপ্লেট, মেনু, এবং নেটিভ ট্যাব ও ক্যারোসেল।"
-
-#: build/index.js:37
-msgid "See what's in Pro"
-msgstr "Pro-তে কী আছে দেখুন"
-
-#: build/index.js:37
 msgid "Fixed."
 msgstr "ঠিক করা হয়েছে।"
 
@@ -1368,8 +1330,8 @@ msgstr[0] "%d টি ফাইল"
 msgstr[1] "%d টি ফাইল"
 
 #: build/index.js:44
-msgid "Ai2Kit converts the built output that a browser can render."
-msgstr "Ai2Kit এমন বিল্ড আউটপুট কনভার্ট করে যা ব্রাউজার রেন্ডার করতে পারে।"
+msgid "AI HTML 2 Element converts the built output that a browser can render."
+msgstr "AI HTML 2 Element এমন বিল্ড আউটপুট কনভার্ট করে যা ব্রাউজার রেন্ডার করতে পারে।"
 
 #: build/index.js:44
 msgid "Output"
@@ -1426,14 +1388,6 @@ msgstr "পেজ"
 #: build/index.js:44
 msgid "The page at \"/\" is converted."
 msgstr "\"/\" ঠিকানার পেজটি কনভার্ট করা হয়।"
-
-#: build/index.js:44
-msgid "Ai2Kit Pro discovers every route of your site and converts them in one job, with header, footer and menus."
-msgstr "Ai2Kit Pro আপনার সাইটের সব পেজ খুঁজে নিয়ে হেডার, ফুটার ও মেনুসহ একবারে কনভার্ট করে।"
-
-#: build/index.js:44
-msgid "Convert all routes"
-msgstr "সব পেজ কনভার্ট করুন"
 
 #: build/index.js:44
 msgid "Checks"
@@ -1710,8 +1664,8 @@ msgid "Privacy"
 msgstr "গোপনীয়তা"
 
 #: build/index.js:50
-msgid "Ai2Kit converts in your browser and saves on your server. It makes no requests to Ai2Kit or any other service."
-msgstr "Ai2Kit আপনার ব্রাউজারে কনভার্ট করে এবং আপনার সার্ভারে সেভ করে। এটি Ai2Kit বা অন্য কোনো সার্ভিসে কোনো রিকোয়েস্ট পাঠায় না।"
+msgid "AI HTML 2 Element converts in your browser and saves on your server. It makes no requests to AI HTML 2 Element or any other service."
+msgstr "AI HTML 2 Element আপনার ব্রাউজারে কনভার্ট করে এবং আপনার সার্ভারে সেভ করে। এটি AI HTML 2 Element বা অন্য কোনো সার্ভিসে কোনো রিকোয়েস্ট পাঠায় না।"
 
 #: build/index.js:50
 msgid "Settings saved."
@@ -1734,8 +1688,8 @@ msgid "Images are missing"
 msgstr "ছবি দেখা যাচ্ছে না"
 
 #: build/index.js:50
-msgid "The build uses absolute paths (/assets/…). Ai2Kit fixes most automatically; building with --base=./ fixes the rest."
-msgstr "বিল্ডটি অ্যাবসোলিউট পাথ (/assets/…) ব্যবহার করছে। Ai2Kit বেশিরভাগই স্বয়ংক্রিয়ভাবে ঠিক করে; --base=./ দিয়ে বিল্ড করলে বাকিগুলোও ঠিক হয়।"
+msgid "The build uses absolute paths (/assets/…). AI HTML 2 Element fixes most automatically; building with --base=./ fixes the rest."
+msgstr "বিল্ডটি অ্যাবসোলিউট পাথ (/assets/…) ব্যবহার করছে। AI HTML 2 Element বেশিরভাগই স্বয়ংক্রিয়ভাবে ঠিক করে; --base=./ দিয়ে বিল্ড করলে বাকিগুলোও ঠিক হয়।"
 
 #: build/index.js:50
 msgid "Imported pages render blank"
@@ -1758,8 +1712,8 @@ msgid "Fonts don't match"
 msgstr "ফন্ট মিলছে না"
 
 #: build/index.js:50
-msgid "Ai2Kit sets the font family on each widget; Elementor loads Google Fonts automatically. Self-hosted fonts need to be added in Elementor → Custom Fonts."
-msgstr "Ai2Kit প্রতিটি উইজেটে ফন্ট ফ্যামিলি সেট করে; Elementor Google Fonts নিজে থেকেই লোড করে। নিজের সার্ভারে রাখা ফন্ট Elementor → Custom Fonts-এ যোগ করতে হয়।"
+msgid "AI HTML 2 Element sets the font family on each widget; Elementor loads Google Fonts automatically. Self-hosted fonts need to be added in Elementor → Custom Fonts."
+msgstr "AI HTML 2 Element প্রতিটি উইজেটে ফন্ট ফ্যামিলি সেট করে; Elementor Google Fonts নিজে থেকেই লোড করে। নিজের সার্ভারে রাখা ফন্ট Elementor → Custom Fonts-এ যোগ করতে হয়।"
 
 #: build/index.js:50
 msgid "Quick answers to the most common questions."
@@ -1778,49 +1732,5 @@ msgid "Known limits"
 msgstr "জানা সীমাবদ্ধতা"
 
 #: build/index.js:50
-msgid "Ai2Kit converts presentational pages. App logic and backends (logins, dashboards, databases), canvas/WebGL, and complex absolutely positioned layouts are kept as HTML or not converted."
-msgstr "Ai2Kit উপস্থাপনামূলক পেজ কনভার্ট করে। অ্যাপের লজিক ও ব্যাকএন্ড (লগইন, ড্যাশবোর্ড, ডাটাবেস), canvas/WebGL এবং জটিল অ্যাবসোলিউট পজিশনের লেআউট HTML হিসেবে রাখা হয় অথবা কনভার্ট হয় না।"
-
-#: build/index.js:50
-msgid "Convert every route of a site in one job"
-msgstr "একবারে সাইটের সব পেজ কনভার্ট করুন"
-
-#: build/index.js:50
-msgid "Header and footer templates, and real WordPress menus"
-msgstr "হেডার ও ফুটার টেমপ্লেট, এবং আসল WordPress মেনু"
-
-#: build/index.js:50
-msgid "Native tabs, carousels, counters and popups"
-msgstr "নেটিভ ট্যাব, ক্যারোসেল, কাউন্টার ও পপআপ"
-
-#: build/index.js:50
-msgid "Forms with email delivery and spam protection"
-msgstr "ইমেইল পাঠানো ও স্প্যাম সুরক্ষাসহ ফর্ম"
-
-#: build/index.js:50
-msgid "Repeated cards → custom post types with loop templates"
-msgstr "পুনরাবৃত্ত কার্ড → লুপ টেমপ্লেটসহ কাস্টম পোস্ট টাইপ"
-
-#: build/index.js:50
-msgid "Entrance animations and Elementor v4 classes & variables"
-msgstr "এন্ট্রান্স অ্যানিমেশন এবং Elementor v4 ক্লাস ও ভেরিয়েবল"
-
-#: build/index.js:50
-msgid "Kit export, cloud builds and a Chrome companion"
-msgstr "কিট এক্সপোর্ট, ক্লাউড বিল্ড এবং Chrome কম্প্যানিয়ন"
-
-#: build/index.js:50
-msgid "Ai2Kit Pro"
-msgstr "Ai2Kit Pro"
-
-#: build/index.js:50
-msgid "Convert whole sites, not just pages."
-msgstr "শুধু পেজ নয়, পুরো সাইট কনভার্ট করুন।"
-
-#: build/index.js:50
-msgid "Everything in Ai2Kit Free stays free and unlimited. Pro is a separate add-on."
-msgstr "Ai2Kit ফ্রি-এর সবকিছু ফ্রি ও সীমাহীনই থাকবে। Pro একটি আলাদা অ্যাড-অন।"
-
-#: build/index.js:50
-msgid "Learn about Pro"
-msgstr "Pro সম্পর্কে জানুন"
+msgid "AI HTML 2 Element converts presentational pages. App logic and backends (logins, dashboards, databases), canvas/WebGL, and complex absolutely positioned layouts are kept as HTML or not converted."
+msgstr "AI HTML 2 Element উপস্থাপনামূলক পেজ কনভার্ট করে। অ্যাপের লজিক ও ব্যাকএন্ড (লগইন, ড্যাশবোর্ড, ডাটাবেস), canvas/WebGL এবং জটিল অ্যাবসোলিউট পজিশনের লেআউট HTML হিসেবে রাখা হয় অথবা কনভার্ট হয় না।"

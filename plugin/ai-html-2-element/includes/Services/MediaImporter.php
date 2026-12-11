@@ -100,10 +100,6 @@ final class MediaImporter {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function process( array $elements ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
 		foreach ( $elements as &$el ) {
 			$el['settings'] = $this->walk( $el['settings'] );
 			if ( ! empty( $el['elements'] ) ) {
@@ -262,6 +258,7 @@ final class MediaImporter {
 	 * @return array<string, mixed>|null
 	 */
 	private function import_remote( $url, $alt ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$tmp = download_url( $url, 20 );
 		if ( is_wp_error( $tmp ) ) {
 			$this->failed[] = $url;
@@ -372,6 +369,7 @@ final class MediaImporter {
 			return null;
 		}
 		if ( 'svg' !== $ext ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
 			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
 		}
 		update_post_meta( $id, '_ai2kit_hash', $hash );

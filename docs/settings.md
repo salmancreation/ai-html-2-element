@@ -1,10 +1,10 @@
 # Settings
 
-**Ai2Kit → Settings**
+**AI HTML 2 Element → Settings**
 
 | Setting | What it does |
 |---|---|
-| **Theme** | Light, Dark, or follow your system. Only affects Ai2Kit's screens. |
+| **Theme** | Light, Dark, or follow your system. Only affects AI HTML 2 Element's screens. |
 | **Create** | Default output: a new draft page or an Elementor template. You can change it per conversion. |
 | **Elementor format** | **Auto** uses Atomic elements (v4) when Elementor's Atomic editor is on, otherwise classic widgets (v3). Or force one. |
 | **Global Colors & Fonts** | **Merge** adds tokens as custom globals. **Replace** overwrites the four system globals for the whole site (always backed up). |

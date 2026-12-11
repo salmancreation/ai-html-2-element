@@ -132,8 +132,6 @@
 .todo li { display: flex; gap: var(--a2k-space-2); align-items: flex-start; margin: 0; }
 .todo svg { color: var(--a2k-status-warning-fg); flex: none; margin-top: 4px; }
 .doneActions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--a2k-space-3); }
-.proCard { display: flex; align-items: center; gap: var(--a2k-space-4); background: var(--a2k-bg-brand-subtle); border-color: transparent; }
-.proCard > div { flex: 1; }
 
 @media (max-width: 960px) {
 	.progressGrid, .checkGrid, .doneGrid { grid-template-columns: 1fr; }

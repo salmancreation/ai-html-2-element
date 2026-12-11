@@ -24,15 +24,15 @@ export function TokenCard( {
 		<Card>
 			<div className={ s.tokHead }>
 				<div>
-					<h3 className={ s.cardTitle }>{ __( 'Design tokens', 'ai2kit' ) }</h3>
+					<h3 className={ s.cardTitle }>{ __( 'Design tokens', 'ai-html-2-element' ) }</h3>
 					<p className={ s.muted }>
-						{ tokens.source === 'shadcn' ? __( 'Read from the site\'s shadcn/ui theme variables.', 'ai2kit' ) : __( 'Clustered from the colors and fonts the page uses most.', 'ai2kit' ) }
+						{ tokens.source === 'shadcn' ? __( 'Read from the site\'s shadcn/ui theme variables.', 'ai-html-2-element' ) : __( 'Clustered from the colors and fonts the page uses most.', 'ai-html-2-element' ) }
 					</p>
 				</div>
-				<Toggle checked={ apply } onChange={ onApply } label={ __( 'Add to Elementor Global Colors & Fonts', 'ai2kit' ) } />
+				<Toggle checked={ apply } onChange={ onApply } label={ __( 'Add to Elementor Global Colors & Fonts', 'ai-html-2-element' ) } />
 			</div>
 
-			<h4 className={ s.tokSub }>{ __( 'Colors', 'ai2kit' ) }</h4>
+			<h4 className={ s.tokSub }>{ __( 'Colors', 'ai-html-2-element' ) }</h4>
 			<ul className={ s.swatches }>
 				{ tokens.colors.map( ( c ) => (
 					<li key={ c.id } className={ s.swatch }>
@@ -43,46 +43,46 @@ export function TokenCard( {
 								value={ c.title }
 								aria-label={ sprintf(
 									/* translators: %s: hex color. */
-									__( 'Name for %s', 'ai2kit' ),
+									__( 'Name for %s', 'ai-html-2-element' ),
 									c.hex
 								) }
 								onChange={ ( e ) => onRename( 'colors', c.id, e.target.value ) }
 							/>
 							<code>{ c.hex }</code>
 						</span>
-						{ c.system && <Badge tone="neutral">{ __( 'System', 'ai2kit' ) }</Badge> }
+						{ c.system && <Badge tone="neutral">{ __( 'System', 'ai-html-2-element' ) }</Badge> }
 					</li>
 				) ) }
 			</ul>
 
-			<h4 className={ s.tokSub }>{ __( 'Typography', 'ai2kit' ) }</h4>
+			<h4 className={ s.tokSub }>{ __( 'Typography', 'ai-html-2-element' ) }</h4>
 			<ul className={ s.fonts }>
 				{ tokens.fonts.map( ( f ) => (
 					<li key={ f.id } className={ s.fontRow }>
-						<input className={ s.nameInput } value={ f.title } aria-label={ __( 'Font name', 'ai2kit' ) } onChange={ ( e ) => onRename( 'fonts', f.id, e.target.value ) } />
+						<input className={ s.nameInput } value={ f.title } aria-label={ __( 'Font name', 'ai-html-2-element' ) } onChange={ ( e ) => onRename( 'fonts', f.id, e.target.value ) } />
 						<span className={ s.sample } style={ { fontFamily: `"${ f.family }", var(--a2k-font-sans)`, fontWeight: Number( f.weight ) || 400 } }>
 							{ `The quick brown fox — ${ f.title } ${ f.size ? `${ f.size }${ f.lineHeight ? `/${ Math.round( f.size * f.lineHeight ) }` : '' }` : '' } ${ f.family } ${ f.weight ?? '' }`.replace( /\s+/g, ' ' ).trim() }
 						</span>
 					</li>
 				) ) }
-				{ ! tokens.fonts.length && <li className={ s.muted }>{ __( 'No custom fonts detected; the theme fonts will be used.', 'ai2kit' ) }</li> }
+				{ ! tokens.fonts.length && <li className={ s.muted }>{ __( 'No custom fonts detected; the theme fonts will be used.', 'ai-html-2-element' ) }</li> }
 			</ul>
 
 			{ apply && (
 				<div className={ s.kitMode }>
 					<Segmented
-						label={ __( 'How to add tokens', 'ai2kit' ) }
+						label={ __( 'How to add tokens', 'ai-html-2-element' ) }
 						value={ kitMode }
 						onChange={ onKitMode }
 						options={ [
-							{ value: 'merge', label: __( 'Merge into existing Global Colors', 'ai2kit' ) },
-							{ value: 'replace', label: __( 'Replace', 'ai2kit' ) },
+							{ value: 'merge', label: __( 'Merge into existing Global Colors', 'ai-html-2-element' ) },
+							{ value: 'replace', label: __( 'Replace', 'ai-html-2-element' ) },
 						] }
 					/>
 					{ kitMode === 'replace' && (
 						<p className={ s.replaceWarn } role="note">
 							<Icon name="alert" size={ 14 } />
-							{ __( 'Replacing changes the Primary, Secondary, Text and Accent globals for the whole site. The old kit is backed up, and Undo restores it.', 'ai2kit' ) }
+							{ __( 'Replacing changes the Primary, Secondary, Text and Accent globals for the whole site. The old kit is backed up, and Undo restores it.', 'ai-html-2-element' ) }
 						</p>
 					) }
 				</div>

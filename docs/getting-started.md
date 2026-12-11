@@ -3,14 +3,14 @@
 ## Install
 
 1. Install and activate **Elementor** (the free version is enough).
-2. Install and activate **Ai2Kit** from **Plugins → Add New**, or upload `ai2kit.zip`.
-3. Open **Ai2Kit → Convert**.
+2. Install and activate **AI HTML 2 Element** from **Plugins → Add New**, or upload `ai2kit.zip`.
+3. Open **AI HTML 2 Element → Convert**.
 
 ## Convert your first page
 
-Ai2Kit works in four steps, shown at the top of the screen.
+AI HTML 2 Element works in four steps, shown at the top of the screen.
 
-1. **Upload** — drop an `.html` file, a ZIP of an HTML template, or a ZIP of a built Lovable/Bolt/v0 site. You can also choose **Paste HTML instead** and paste a full page from Claude, ChatGPT or Gemini Canvas. Ai2Kit shows what it detected (for example *Lovable (Vite + React) · 96%*); click the badge to see why.
+1. **Upload** — drop an `.html` file, a ZIP of an HTML template, or a ZIP of a built Lovable/Bolt/v0 site. You can also choose **Paste HTML instead** and paste a full page from Claude, ChatGPT or Gemini Canvas. AI HTML 2 Element shows what it detected (for example *Lovable (Vite + React) · 96%*); click the badge to see why.
 2. **Check** — preflight checks for your site (Elementor version, Flexbox Container, PHP limits). Anything that blocks the import is shown in red, often with a one-click **Enable**/**Fix** button. Here you also choose:
    - **Create:** a new draft page, or an Elementor template.
    - **Title** for the page or template.

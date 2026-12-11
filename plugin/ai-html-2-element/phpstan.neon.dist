@@ -4,7 +4,7 @@ parameters:
 	level: 6
 	phpVersion: 70400
 	paths:
-		- ai2kit.php
+		- ai-html-2-element.php
 		- uninstall.php
 		- includes
 	scanDirectories:

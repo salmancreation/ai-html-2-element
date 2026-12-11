@@ -3,8 +3,8 @@ import { useMemo } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import type { SectionReport } from '@ai2kit/engine';
 import { Icon } from './Icon';
-import { ScoreBadge, Segmented, Tooltip, UpsellChip, Badge } from './ui';
-import { patternLabel, proHintText, sectionLabel, warningText, widgetSummary } from '../lib/engineText';
+import { ScoreBadge, Segmented, Tooltip, Badge } from './ui';
+import { patternLabel, sectionLabel, warningText, widgetSummary } from '../lib/engineText';
 import s from './review.module.css';
 
 export function SectionRow( {
@@ -26,7 +26,7 @@ export function SectionRow( {
 	const lowScore = score.score < 70;
 	const breakdown = sprintf(
 		/* translators: 1: structure %, 2: styles %, 3: fallback %. */
-		__( 'Structure %1$d%% · Styles %2$d%% · HTML kept %3$d%%', 'ai2kit' ),
+		__( 'Structure %1$d%% · Styles %2$d%% · HTML kept %3$d%%', 'ai-html-2-element' ),
 		Math.round( score.structure * 100 ),
 		Math.round( score.styles * 100 ),
 		Math.round( score.fallbackRatio * 100 )
@@ -60,13 +60,13 @@ export function SectionRow( {
 						) ) }
 					</div>
 					<button type="button" className={ s.rowMeta } onClick={ onToggle } tabIndex={ -1 }>
-						{ widgetSummary( report.widgets ) || __( 'Layout only', 'ai2kit' ) }
+						{ widgetSummary( report.widgets ) || __( 'Layout only', 'ai-html-2-element' ) }
 						{ warnings > 0 && (
 							<span className={ s.warn }>
 								{ ' · ' }
 								{ sprintf(
 									/* translators: %d: number of warnings. */
-									_n( '%d warning', '%d warnings', warnings, 'ai2kit' ),
+									_n( '%d warning', '%d warnings', warnings, 'ai-html-2-element' ),
 									warnings
 								) }
 								<Icon name={ expanded ? 'chevronDown' : 'chevronRight' } size={ 12 } />
@@ -79,23 +79,23 @@ export function SectionRow( {
 						size="sm"
 						label={ sprintf(
 							/* translators: %s: section name. */
-							__( 'Output for %s', 'ai2kit' ),
+							__( 'Output for %s', 'ai-html-2-element' ),
 							sectionLabel( report.label )
 						) }
 						value={ report.mode }
 						onChange={ ( m ) => ( m === 'html' && ! frozen ? undefined : onMode( m ) ) }
 						options={ [
-							{ value: 'native', label: __( 'Native', 'ai2kit' ) },
-							{ value: 'html', label: __( 'HTML', 'ai2kit' ) },
+							{ value: 'native', label: __( 'Native', 'ai-html-2-element' ) },
+							{ value: 'html', label: __( 'HTML', 'ai-html-2-element' ) },
 						] }
 					/>
-					{ lowScore && report.mode === 'html' && <span className={ s.modeNote }>{ __( 'Suggested: HTML', 'ai2kit' ) }</span> }
+					{ lowScore && report.mode === 'html' && <span className={ s.modeNote }>{ __( 'Suggested: HTML', 'ai-html-2-element' ) }</span> }
 				</div>
 			</div>
 			<div id={ detailsId } className={ s.details } hidden={ ! expanded }>
 				<div className={ s.detailsGrid }>
 					<div>
-						<h4>{ __( 'Detected widgets', 'ai2kit' ) }</h4>
+						<h4>{ __( 'Detected widgets', 'ai-html-2-element' ) }</h4>
 						<ul className={ s.widgets }>
 							{ Object.entries( report.widgets ).map( ( [ w, n ] ) => (
 								<li key={ w }>
@@ -105,7 +105,7 @@ export function SectionRow( {
 						</ul>
 					</div>
 					<div>
-						<h4>{ __( 'Warnings', 'ai2kit' ) }</h4>
+						<h4>{ __( 'Warnings', 'ai-html-2-element' ) }</h4>
 						{ report.warnings.length ? (
 							<ul className={ s.warnList }>
 								{ report.warnings.map( ( w ) => (
@@ -115,19 +115,10 @@ export function SectionRow( {
 								) ) }
 							</ul>
 						) : (
-							<p className={ s.muted }>{ __( 'None — every block mapped to an Elementor widget.', 'ai2kit' ) }</p>
+							<p className={ s.muted }>{ __( 'None — every block mapped to an Elementor widget.', 'ai-html-2-element' ) }</p>
 						) }
 					</div>
 				</div>
-				{ report.proHints.length > 0 && (
-					<div className={ s.hints }>
-						{ report.proHints.map( ( h ) => (
-							<UpsellChip key={ h } detail={ __( 'Ai2Kit Pro maps tabs, carousels and popups to native Elementor widgets. In Free they are kept as static, editable content.', 'ai2kit' ) }>
-								{ proHintText( h ).replace( /^Pro:\s*/, '' ) }
-							</UpsellChip>
-						) ) }
-					</div>
-				) }
 			</div>
 		</li>
 	);

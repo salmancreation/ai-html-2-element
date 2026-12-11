@@ -627,7 +627,7 @@
 						"widgetType": "html",
 						"settings": {
 							"html": "<form><input name=\"email\"></form>",
-							"_title": "HTML (kept) — Forms need Pro to map natively"
+							"_title": "HTML (kept) — Forms are not converted"
 						},
 						"elements": []
 					}
@@ -878,7 +878,7 @@
 				"repeat"
 			],
 			"warnings": [
-				"Kept as HTML — Forms need Pro to map natively."
+				"Kept as HTML — Forms are not converted."
 			],
 			"mode": "native",
 			"proHints": []

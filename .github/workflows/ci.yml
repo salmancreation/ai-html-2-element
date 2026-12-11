@@ -40,11 +40,11 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: zip, dom
           tools: composer
-      - run: composer install -d plugin/ai2kit --no-interaction --no-progress
-      - run: cd plugin/ai2kit && vendor/bin/phpunit
+      - run: composer install -d plugin/ai-html-2-element --no-interaction --no-progress
+      - run: cd plugin/ai-html-2-element && vendor/bin/phpunit
       - name: PHPCS
         if: matrix.php == '8.3'
-        run: cd plugin/ai2kit && composer lint
+        run: cd plugin/ai-html-2-element && composer lint
       - name: PHPStan (needs Elementor sources)
         if: matrix.php == '8.3'
-        run: bash scripts/fetch-deps.sh && cd plugin/ai2kit && composer stan
+        run: bash scripts/fetch-deps.sh && cd plugin/ai-html-2-element && composer stan

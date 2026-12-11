@@ -17,17 +17,8 @@ function confettiOnce(): boolean {
 	}
 }
 
-const proKey = (): string => `a2k-pro-card-dismissed-${ window.ai2kitConfig.userId }`;
-
 export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompare }: { result: ImportResult; onAnother: () => void; onUndo: () => void; onCompare: () => void; canCompare: boolean } ) {
 	const [ confetti ] = useState( confettiOnce );
-	const [ proHidden, setProHidden ] = useState( () => {
-		try {
-			return !! localStorage.getItem( proKey() );
-		} catch {
-			return false;
-		}
-	} );
 	useEffect( () => {
 		document.getElementById( 'a2k-done-title' )?.focus();
 	}, [] );
@@ -37,22 +28,22 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 	const summary = [
 		sprintf(
 			/* translators: %d: number of pages or templates. */
-			_n( '%d page', '%d pages', result.created.length, 'ai2kit' ),
+			_n( '%d page', '%d pages', result.created.length, 'ai-html-2-element' ),
 			result.created.length
 		),
 		sprintf(
 			/* translators: %d: number of images. */
-			_n( '%d image', '%d images', images, 'ai2kit' ),
+			_n( '%d image', '%d images', images, 'ai-html-2-element' ),
 			images
 		),
 		sprintf(
 			/* translators: %d: number of colors. */
-			_n( '%d color', '%d colors', result.kit.colors, 'ai2kit' ),
+			_n( '%d color', '%d colors', result.kit.colors, 'ai-html-2-element' ),
 			result.kit.colors
 		),
 		sprintf(
 			/* translators: %d: number of fonts. */
-			_n( '%d font', '%d fonts', result.kit.fonts, 'ai2kit' ),
+			_n( '%d font', '%d fonts', result.kit.fonts, 'ai-html-2-element' ),
 			result.kit.fonts
 		),
 	].join( ', ' );
@@ -68,12 +59,12 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 					{ confetti && Array.from( { length: 6 } ).map( ( _, i ) => <span key={ i } className={ s.confetti } style={ { '--i': i } as React.CSSProperties } /> ) }
 				</span>
 				<h1 id="a2k-done-title" tabIndex={ -1 }>
-					{ __( 'Your site is in Elementor.', 'ai2kit' ) }
+					{ __( 'Your site is in Elementor.', 'ai-html-2-element' ) }
 				</h1>
 				<p className={ s.heroSub }>
 					{ sprintf(
 						/* translators: %s: list like "1 page, 12 images, 6 colors, 2 fonts". */
-						__( 'Done — %s added.', 'ai2kit' ),
+						__( 'Done — %s added.', 'ai-html-2-element' ),
 						summary
 					) }
 				</p>
@@ -81,20 +72,20 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 
 			<div className={ s.doneGrid }>
 				<Card>
-					<h2 className={ s.cardTitle }>{ __( 'Created', 'ai2kit' ) }</h2>
+					<h2 className={ s.cardTitle }>{ __( 'Created', 'ai-html-2-element' ) }</h2>
 					<ul className={ s.created }>
 						{ result.created.map( ( c ) => (
 							<li key={ c.id }>
 								<Icon name={ c.type === 'page' ? 'file' : 'layers' } />
 								<span className={ s.createdTitle }>
 									<strong>{ c.title }</strong>
-									<span className={ s.muted }>{ c.type === 'page' ? __( 'Draft page', 'ai2kit' ) : __( 'Elementor template', 'ai2kit' ) }</span>
+									<span className={ s.muted }>{ c.type === 'page' ? __( 'Draft page', 'ai-html-2-element' ) : __( 'Elementor template', 'ai-html-2-element' ) }</span>
 								</span>
 								<Button size="sm" variant="primary" href={ c.editUrl } icon="edit">
-									{ __( 'Edit with Elementor', 'ai2kit' ) }
+									{ __( 'Edit with Elementor', 'ai-html-2-element' ) }
 								</Button>
 								<Button size="sm" variant="secondary" href={ c.viewUrl } target="_blank" iconAfter="external">
-									{ __( 'View', 'ai2kit' ) }
+									{ __( 'View', 'ai-html-2-element' ) }
 								</Button>
 							</li>
 						) ) }
@@ -102,8 +93,8 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 							<li>
 								<Icon name="palette" />
 								<span className={ s.createdTitle }>
-									<strong>{ __( 'Global Colors & Fonts', 'ai2kit' ) }</strong>
-									<span className={ s.muted }>{ result.kit.mode === 'replace' ? __( 'System globals replaced (backed up)', 'ai2kit' ) : __( 'Added as custom globals', 'ai2kit' ) }</span>
+									<strong>{ __( 'Global Colors & Fonts', 'ai-html-2-element' ) }</strong>
+									<span className={ s.muted }>{ result.kit.mode === 'replace' ? __( 'System globals replaced (backed up)', 'ai-html-2-element' ) : __( 'Added as custom globals', 'ai-html-2-element' ) }</span>
 								</span>
 							</li>
 						) }
@@ -111,7 +102,7 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 				</Card>
 
 				<Card>
-					<h2 className={ s.cardTitle }>{ __( 'Things to check', 'ai2kit' ) }</h2>
+					<h2 className={ s.cardTitle }>{ __( 'Things to check', 'ai-html-2-element' ) }</h2>
 					{ result.checks.length ? (
 						<ul className={ s.todo }>
 							{ result.checks.map( ( c ) => (
@@ -121,53 +112,28 @@ export function ImportSummary( { result, onAnother, onUndo, onCompare, canCompar
 							) ) }
 						</ul>
 					) : (
-						<p className={ s.muted }>{ __( 'Nothing — every section mapped to native Elementor widgets.', 'ai2kit' ) }</p>
+						<p className={ s.muted }>{ __( 'Nothing — every section mapped to native Elementor widgets.', 'ai-html-2-element' ) }</p>
 					) }
 				</Card>
 			</div>
 
 			<div className={ s.doneActions }>
 				<Button variant="primary" size="lg" href={ page?.editUrl } icon="edit">
-					{ __( 'Edit with Elementor', 'ai2kit' ) }
+					{ __( 'Edit with Elementor', 'ai-html-2-element' ) }
 				</Button>
 				{ canCompare && (
 					<Button variant="secondary" icon="eye" onClick={ onCompare }>
-						{ __( 'Compare with the source', 'ai2kit' ) }
+						{ __( 'Compare with the source', 'ai-html-2-element' ) }
 					</Button>
 				) }
 				<Button variant="secondary" icon="refresh" onClick={ onAnother }>
-					{ __( 'Convert another', 'ai2kit' ) }
+					{ __( 'Convert another', 'ai-html-2-element' ) }
 				</Button>
 				<Button variant="ghost" icon="undo" onClick={ onUndo }>
-					{ __( 'Undo this import', 'ai2kit' ) }
+					{ __( 'Undo this import', 'ai-html-2-element' ) }
 				</Button>
 			</div>
 
-			{ ! proHidden && (
-				<Card className={ s.proCard }>
-					<div>
-						<strong>{ __( 'Convert all pages at once with Pro.', 'ai2kit' ) }</strong>
-						<p className={ s.muted }>{ __( 'Multi-route conversion, header and footer templates, menus, and native tabs and carousels.', 'ai2kit' ) }</p>
-					</div>
-					<Button variant="link" href={ `${ window.ai2kitConfig.adminUrl }admin.php?page=ai2kit-pro` }>
-						{ __( 'See what\'s in Pro', 'ai2kit' ) }
-					</Button>
-					<Button
-						variant="ghost"
-						size="sm"
-						icon="x"
-						aria-label={ __( 'Dismiss', 'ai2kit' ) }
-						onClick={ () => {
-							setProHidden( true );
-							try {
-								localStorage.setItem( proKey(), '1' );
-							} catch {
-								/* ignore */
-							}
-						} }
-					/>
-				</Card>
-			) }
 		</div>
 	);
 }

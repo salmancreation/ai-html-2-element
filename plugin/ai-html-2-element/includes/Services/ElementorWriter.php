@@ -31,7 +31,7 @@ final class ElementorWriter {
 		$documents = \Elementor\Plugin::$instance->documents;
 		$is_page   = 'template' !== $output;
 		$type      = $is_page ? 'wp-page' : 'page';
-		$title     = '' !== $title ? $title : __( 'Converted page', 'ai2kit' );
+		$title     = '' !== $title ? $title : __( 'Converted page', 'ai-html-2-element' );
 
 		$document = $documents->create(
 			$type,
@@ -44,7 +44,7 @@ final class ElementorWriter {
 			)
 		);
 		if ( ! $document instanceof \Elementor\Core\Base\Document ) {
-			return new WP_Error( 'ai2kit_create_failed', __( 'Elementor couldn\'t create the page.', 'ai2kit' ), array( 'status' => 500 ) );
+			return new WP_Error( 'ai2kit_create_failed', __( 'Elementor couldn\'t create the page.', 'ai-html-2-element' ), array( 'status' => 500 ) );
 		}
 
 		$saved = $document->save(
@@ -55,7 +55,7 @@ final class ElementorWriter {
 		);
 		if ( ! $saved ) {
 			wp_delete_post( $document->get_main_id(), true );
-			return new WP_Error( 'ai2kit_save_failed', __( 'Elementor couldn\'t save the converted layout.', 'ai2kit' ), array( 'status' => 500 ) );
+			return new WP_Error( 'ai2kit_save_failed', __( 'Elementor couldn\'t save the converted layout.', 'ai-html-2-element' ), array( 'status' => 500 ) );
 		}
 
 		$id = $document->get_main_id();

@@ -4,7 +4,7 @@
   "phpVersion": "8.2",
   "plugins": [
     "./.deps/elementor",
-    "./plugin/ai2kit"
+    "./plugin/ai-html-2-element"
   ],
   "themes": [
     "./.deps/hello-elementor"
@@ -17,6 +17,6 @@
   "mappings": {
     "wp-content/ai2kit-tools": "./tests/tools",
     "wp-content/ai2kit-fixtures": "./tests/fixtures",
-    "wp-content/plugins/ai2kit-release": "./dist/ai2kit"
+    "wp-content/plugins/ai-html-2-element-release": "./dist/ai-html-2-element"
   }
 }

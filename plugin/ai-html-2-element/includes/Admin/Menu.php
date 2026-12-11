@@ -56,12 +56,11 @@ final class Menu {
 		$cap  = 'manage_options';
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( self::logo_svg( '#a7aaad' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 
-		$this->hooks[] = add_menu_page( __( 'Ai2Kit', 'ai2kit' ), __( 'Ai2Kit', 'ai2kit' ), $cap, self::SLUG, array( $this, 'render' ), $icon, 58.7 );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Convert', 'ai2kit' ), __( 'Convert', 'ai2kit' ), $cap, self::SLUG, array( $this, 'render' ) );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'History', 'ai2kit' ), __( 'History', 'ai2kit' ), $cap, self::SLUG . '-history', array( $this, 'render' ) );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Settings', 'ai2kit' ), __( 'Settings', 'ai2kit' ), $cap, self::SLUG . '-settings', array( $this, 'render' ) );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Help', 'ai2kit' ), __( 'Help', 'ai2kit' ), $cap, self::SLUG . '-help', array( $this, 'render' ) );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Go Pro', 'ai2kit' ), __( 'Go Pro', 'ai2kit' ), $cap, self::SLUG . '-pro', array( $this, 'render' ) );
+		$this->hooks[] = add_menu_page( __( 'AI HTML 2 Element', 'ai-html-2-element' ), __( 'AI HTML 2 Element', 'ai-html-2-element' ), $cap, self::SLUG, array( $this, 'render' ), $icon, 58.7 );
+		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Convert', 'ai-html-2-element' ), __( 'Convert', 'ai-html-2-element' ), $cap, self::SLUG, array( $this, 'render' ) );
+		$this->hooks[] = add_submenu_page( self::SLUG, __( 'History', 'ai-html-2-element' ), __( 'History', 'ai-html-2-element' ), $cap, self::SLUG . '-history', array( $this, 'render' ) );
+		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Settings', 'ai-html-2-element' ), __( 'Settings', 'ai-html-2-element' ), $cap, self::SLUG . '-settings', array( $this, 'render' ) );
+		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Help', 'ai-html-2-element' ), __( 'Help', 'ai-html-2-element' ), $cap, self::SLUG . '-help', array( $this, 'render' ) );
 	}
 
 	/**
@@ -76,7 +75,6 @@ final class Menu {
 			self::SLUG . '-history'  => 'history',
 			self::SLUG . '-settings' => 'settings',
 			self::SLUG . '-help'     => 'help',
-			self::SLUG . '-pro'      => 'pro',
 		);
 		return $map[ $page ] ?? 'convert';
 	}
@@ -94,15 +92,15 @@ final class Menu {
 		echo '<hr class="wp-header-end">';
 		echo '<div id="ai2kit-root" class="ai2kit-app" data-screen="' . esc_attr( $this->current_screen() ) . '">';
 		if ( ! $built ) {
-			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The Ai2Kit admin app has not been built yet. Run the build and reload this page.', 'ai2kit' ) . '</p></div>';
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The AI HTML 2 Element admin app has not been built yet. Run the build and reload this page.', 'ai-html-2-element' ) . '</p></div>';
 		} else {
-			echo '<noscript>' . esc_html__( 'Ai2Kit needs JavaScript to convert pages.', 'ai2kit' ) . '</noscript>';
+			echo '<noscript>' . esc_html__( 'AI HTML 2 Element needs JavaScript to convert pages.', 'ai-html-2-element' ) . '</noscript>';
 		}
 		echo '</div></div>';
 	}
 
 	/**
-	 * Enqueue the app only on Ai2Kit screens.
+	 * Enqueue the app only on AI HTML 2 Element screens.
 	 *
 	 * @param string $hook Current admin page hook.
 	 * @return void
@@ -118,7 +116,7 @@ final class Menu {
 		$asset = require $asset_file;
 
 		wp_enqueue_script( 'ai2kit-admin', AI2KIT_URL . 'build/index.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'ai2kit-admin', 'ai2kit', AI2KIT_DIR . 'languages' );
+		wp_set_script_translations( 'ai2kit-admin', 'ai-html-2-element', AI2KIT_DIR . 'languages' );
 		if ( file_exists( AI2KIT_DIR . 'build/index.css' ) ) {
 			wp_enqueue_style( 'ai2kit-admin', AI2KIT_URL . 'build/index.css', array(), $asset['version'] );
 			wp_style_add_data( 'ai2kit-admin', 'rtl', 'replace' );
@@ -155,7 +153,7 @@ final class Menu {
 	 * @return array<string, mixed>
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Convert', 'ai2kit' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Convert', 'ai-html-2-element' ) . '</a>' );
 		return $links;
 	}
 }

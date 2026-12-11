@@ -99,27 +99,27 @@ export function ComparePanel( { source, converted, score, highlight, height = 56
 				{ converted ? (
 					<Segmented
 						size="sm"
-						label={ __( 'Compare mode', 'ai2kit' ) }
+						label={ __( 'Compare mode', 'ai-html-2-element' ) }
 						value={ mode }
 						onChange={ setMode }
 						options={ [
-							{ value: 'side', label: __( 'Side by side', 'ai2kit' ) },
-							{ value: 'swipe', label: __( 'Swipe', 'ai2kit' ) },
-							{ value: 'overlay', label: __( 'Overlay', 'ai2kit' ) },
+							{ value: 'side', label: __( 'Side by side', 'ai-html-2-element' ) },
+							{ value: 'swipe', label: __( 'Swipe', 'ai-html-2-element' ) },
+							{ value: 'overlay', label: __( 'Overlay', 'ai-html-2-element' ) },
 						] }
 					/>
 				) : (
-					<span className={ s.compareLabel }>{ __( 'Source', 'ai2kit' ) }</span>
+					<span className={ s.compareLabel }>{ __( 'Source', 'ai-html-2-element' ) }</span>
 				) }
 				<Segmented
 					size="sm"
-					label={ __( 'Breakpoint', 'ai2kit' ) }
+					label={ __( 'Breakpoint', 'ai-html-2-element' ) }
 					value={ bp }
 					onChange={ setBp }
 					options={ [
-						{ value: 'desktop', label: __( 'Desktop', 'ai2kit' ), icon: 'desktop' },
-						{ value: 'tablet', label: __( 'Tablet', 'ai2kit' ), icon: 'tablet' },
-						{ value: 'mobile', label: __( 'Mobile', 'ai2kit' ), icon: 'mobile' },
+						{ value: 'desktop', label: __( 'Desktop', 'ai-html-2-element' ), icon: 'desktop' },
+						{ value: 'tablet', label: __( 'Tablet', 'ai-html-2-element' ), icon: 'tablet' },
+						{ value: 'mobile', label: __( 'Mobile', 'ai-html-2-element' ), icon: 'mobile' },
 					] }
 				/>
 			</div>
@@ -127,23 +127,23 @@ export function ComparePanel( { source, converted, score, highlight, height = 56
 			<div ref={ box } className={ `${ s.stage } ${ converted && mode === 'side' ? s.stageSide : '' }` } style={ { height } }>
 				{ ( ! converted || mode === 'side' ) && (
 					<div className={ s.pane } style={ { width: pane, height } }>
-						{ frame( left, source, __( 'Source site preview', 'ai2kit' ) ) }
+						{ frame( left, source, __( 'Source site preview', 'ai-html-2-element' ) ) }
 						{ highlight && bp === 'desktop' && ! converted && <span className={ s.highlight } style={ { top: 16 * scale, height: highlight.h * scale } } aria-hidden="true" /> }
 					</div>
 				) }
 				{ converted && mode === 'side' && (
 					<div className={ s.pane } style={ { width: pane, height } }>
-						{ frame( right, converted, __( 'Converted Elementor page', 'ai2kit' ) ) }
+						{ frame( right, converted, __( 'Converted Elementor page', 'ai-html-2-element' ) ) }
 					</div>
 				) }
 				{ converted && mode !== 'side' && (
 					<div className={ s.pane } style={ { width: pane, height } }>
-						{ frame( left, source, __( 'Source site preview', 'ai2kit' ) ) }
+						{ frame( left, source, __( 'Source site preview', 'ai-html-2-element' ) ) }
 						<div
 							className={ s.over }
 							style={ mode === 'swipe' ? { clipPath: `inset(0 0 0 ${ split }%)` } : { mixBlendMode: 'difference' } }
 						>
-							{ frame( right, converted, __( 'Converted Elementor page', 'ai2kit' ) ) }
+							{ frame( right, converted, __( 'Converted Elementor page', 'ai-html-2-element' ) ) }
 						</div>
 						{ mode === 'swipe' && (
 							<div
@@ -151,7 +151,7 @@ export function ComparePanel( { source, converted, score, highlight, height = 56
 								style={ { insetInlineStart: `${ split }%` } }
 								role="slider"
 								tabIndex={ 0 }
-								aria-label={ __( 'Compare slider', 'ai2kit' ) }
+								aria-label={ __( 'Compare slider', 'ai-html-2-element' ) }
 								aria-valuemin={ 0 }
 								aria-valuemax={ 100 }
 								aria-valuenow={ Math.round( split ) }
@@ -169,8 +169,8 @@ export function ComparePanel( { source, converted, score, highlight, height = 56
 				<div className={ s.compareFoot }>
 					<ScoreRing score={ score } />
 					<div>
-						<strong>{ __( 'Overall match', 'ai2kit' ) }</strong>
-						<p className={ s.muted }>{ __( 'Weighted by section size: structure, styles and HTML kept.', 'ai2kit' ) }</p>
+						<strong>{ __( 'Overall match', 'ai-html-2-element' ) }</strong>
+						<p className={ s.muted }>{ __( 'Weighted by section size: structure, styles and HTML kept.', 'ai-html-2-element' ) }</p>
 					</div>
 				</div>
 			) }

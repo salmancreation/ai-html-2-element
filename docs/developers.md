@@ -14,16 +14,16 @@ add_filter( 'ai2kit_max_upload_bytes', function () {
 
 ## Building from source
 
-The admin app (`plugin/ai2kit/build/`) is compiled from the TypeScript in this repository:
+The admin app (`plugin/ai-html-2-element/build/`) is compiled from the TypeScript in this repository:
 
 - `packages/engine` — the converter: capture → normalize → recognize → tokens → Elementor v3/v4 output. Pure and deterministic, no runtime dependencies.
 - `packages/admin-ui` — the React admin screens (`@wordpress/element`, built with `@wordpress/scripts`).
-- `plugin/ai2kit` — the WordPress plugin (PHP 7.4+).
+- `plugin/ai-html-2-element` — the WordPress plugin (PHP 7.4+).
 
 ```bash
 corepack pnpm@9.15.9 install
-pnpm --filter @ai2kit/admin-ui build    # → plugin/ai2kit/build
-composer install -d plugin/ai2kit
+pnpm --filter @ai2kit/admin-ui build    # → plugin/ai-html-2-element/build
+composer install -d plugin/ai-html-2-element
 ```
 
 A local WordPress with Elementor for development and tests:
@@ -39,15 +39,15 @@ Tests: `pnpm --filter @ai2kit/engine test` (engine), `npm run test:php`, `npm ru
 
 All strings use the `ai2kit` text domain.
 
-- Template: `plugin/ai2kit/languages/ai2kit.pot` — regenerate after changing strings:
+- Template: `plugin/ai-html-2-element/languages/ai-html-2-element.pot` — regenerate after changing strings:
 
   ```bash
-  npx wp-env run cli --env-cwd=wp-content/plugins/ai2kit wp i18n make-pot . languages/ai2kit.pot --slug=ai2kit --domain=ai2kit --exclude=vendor,tests,node_modules
+  npx wp-env run cli --env-cwd=wp-content/plugins/ai-html-2-element wp i18n make-pot . languages/ai-html-2-element.pot --slug=ai-html-2-element --domain=ai-html-2-element --exclude=vendor,tests,node_modules
   ```
 
-- Translations are kept as `scripts/i18n/<locale>.json` and built into `translations/ai2kit-<locale>.po` with `node scripts/i18n/build-po.mjs <locale>` (it fails on missing strings or mismatched `%s`/`%d` placeholders). Once the plugin is on WordPress.org, import the `.po` into [translate.wordpress.org](https://translate.wordpress.org/) — language packs then reach every site automatically.
+- Translations are kept as `scripts/i18n/<locale>.json` and built into `translations/ai-html-2-element-<locale>.po` with `node scripts/i18n/build-po.mjs <locale>` (it fails on missing strings or mismatched `%s`/`%d` placeholders). Once the plugin is on WordPress.org, import the `.po` into [translate.wordpress.org](https://translate.wordpress.org/) — language packs then reach every site automatically.
 - Bangla (`bn_BD`) is complete.
 
 ## Releasing
 
-`node scripts/release.mjs` runs the tests, builds the admin app, and produces `dist/ai2kit-<version>.zip`. Pushing a `v*` tag runs the GitHub Actions deploy to WordPress.org (see `.github/workflows/deploy.yml`); listing screenshots, banner and icon live in `.wordpress-org/`.
+`node scripts/release.mjs` runs the tests, builds the admin app, and produces `dist/ai-html-2-element-<version>.zip`. Pushing a `v*` tag runs the GitHub Actions deploy to WordPress.org (see `.github/workflows/deploy.yml`); listing screenshots, banner and icon live in `.wordpress-org/`.

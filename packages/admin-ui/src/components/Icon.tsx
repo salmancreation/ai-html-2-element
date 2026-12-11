@@ -55,7 +55,7 @@ export function Icon( { name, size = 16, label, className }: { name: IconName; s
 	);
 }
 
-/** The Ai2Kit mark: two offset rounded squares joined by an arrow notch (DESIGN.md §2). */
+/** The AI HTML 2 Element mark: two offset rounded squares joined by an arrow notch (DESIGN.md §2). */
 export function Logo( { size = 24 }: { size?: number } ) {
 	return (
 		<svg width={ size } height={ size } viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">

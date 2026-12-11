@@ -13,7 +13,7 @@ The Done screen lists what was created and **Things to check**: blocks kept as H
 
 ## History
 
-**Ai2Kit → History** lists every conversion with its date, source, pages, score and status. **View report** shows the per-section scores again; **Re-run** starts a new conversion.
+**AI HTML 2 Element → History** lists every conversion with its date, source, pages, score and status. **View report** shows the per-section scores again; **Re-run** starts a new conversion.
 
 ## Undo
 
@@ -23,4 +23,4 @@ The Done screen lists what was created and **Things to check**: blocks kept as H
 - deletes the images that import added (images that were already in your library are left alone),
 - restores your Global Colors & Fonts from the backup.
 
-If the page was edited after the import, Ai2Kit warns you first.
+If the page was edited after the import, AI HTML 2 Element warns you first.

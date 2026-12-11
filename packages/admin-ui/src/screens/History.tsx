@@ -9,10 +9,10 @@ import { sectionLabel } from '../lib/engineText';
 import s from './screens.module.css';
 
 const STATUS: Record< Job[ 'status' ], { tone: Tone; label: () => string } > = {
-	imported: { tone: 'success', label: () => __( 'Imported', 'ai2kit' ) },
-	undone: { tone: 'neutral', label: () => __( 'Undone', 'ai2kit' ) },
-	failed: { tone: 'danger', label: () => __( 'Failed', 'ai2kit' ) },
-	uploaded: { tone: 'info', label: () => __( 'Not imported', 'ai2kit' ) },
+	imported: { tone: 'success', label: () => __( 'Imported', 'ai-html-2-element' ) },
+	undone: { tone: 'neutral', label: () => __( 'Undone', 'ai-html-2-element' ) },
+	failed: { tone: 'danger', label: () => __( 'Failed', 'ai-html-2-element' ) },
+	uploaded: { tone: 'info', label: () => __( 'Not imported', 'ai-html-2-element' ) },
 };
 
 export function History() {
@@ -41,7 +41,7 @@ export function History() {
 		setBusy( true );
 		try {
 			await api.undo( undo.job.uuid );
-			toast( 'success', __( 'Import undone.', 'ai2kit' ) );
+			toast( 'success', __( 'Import undone.', 'ai-html-2-element' ) );
 			setUndo( null );
 			load();
 		} catch ( e ) {
@@ -53,8 +53,8 @@ export function History() {
 
 	return (
 		<Shell>
-			<PageTitle title={ __( 'History', 'ai2kit' ) } lead={ __( 'Every conversion on this site.', 'ai2kit' ) } />
-			{ error && <ErrorNotice title={ __( 'We couldn\'t load your history.', 'ai2kit' ) } why={ error } next={ __( 'Reload the page to try again.', 'ai2kit' ) } /> }
+			<PageTitle title={ __( 'History', 'ai-html-2-element' ) } lead={ __( 'Every conversion on this site.', 'ai-html-2-element' ) } />
+			{ error && <ErrorNotice title={ __( 'We couldn\'t load your history.', 'ai-html-2-element' ) } why={ error } next={ __( 'Reload the page to try again.', 'ai-html-2-element' ) } /> }
 			<Card className={ s.tableCard }>
 				{ jobs === null && ! error && (
 					<div className={ s.skeletons }>
@@ -66,11 +66,11 @@ export function History() {
 				{ jobs && jobs.length === 0 && (
 					<EmptyState
 						icon="history"
-						title={ __( 'No conversions yet', 'ai2kit' ) }
-						text={ __( 'Converted pages and templates will appear here.', 'ai2kit' ) }
+						title={ __( 'No conversions yet', 'ai-html-2-element' ) }
+						text={ __( 'Converted pages and templates will appear here.', 'ai-html-2-element' ) }
 						action={
 							<Button variant="primary" size="lg" href={ convertUrl }>
-								{ __( 'Start converting', 'ai2kit' ) }
+								{ __( 'Start converting', 'ai-html-2-element' ) }
 							</Button>
 						}
 					/>
@@ -79,13 +79,13 @@ export function History() {
 					<table className={ s.table }>
 						<thead>
 							<tr>
-								<th scope="col">{ __( 'Date', 'ai2kit' ) }</th>
-								<th scope="col">{ __( 'Source', 'ai2kit' ) }</th>
-								<th scope="col">{ __( 'Pages', 'ai2kit' ) }</th>
-								<th scope="col">{ __( 'Score', 'ai2kit' ) }</th>
-								<th scope="col">{ __( 'Status', 'ai2kit' ) }</th>
+								<th scope="col">{ __( 'Date', 'ai-html-2-element' ) }</th>
+								<th scope="col">{ __( 'Source', 'ai-html-2-element' ) }</th>
+								<th scope="col">{ __( 'Pages', 'ai-html-2-element' ) }</th>
+								<th scope="col">{ __( 'Score', 'ai-html-2-element' ) }</th>
+								<th scope="col">{ __( 'Status', 'ai-html-2-element' ) }</th>
 								<th scope="col">
-									<span className="a2k-sr-only">{ __( 'Actions', 'ai2kit' ) }</span>
+									<span className="a2k-sr-only">{ __( 'Actions', 'ai-html-2-element' ) }</span>
 								</th>
 							</tr>
 						</thead>
@@ -111,15 +111,15 @@ export function History() {
 									<td className={ s.actions }>
 										{ j.result && (
 											<Button size="sm" variant="ghost" icon="eye" onClick={ () => setReport( j ) }>
-												{ __( 'View report', 'ai2kit' ) }
+												{ __( 'View report', 'ai-html-2-element' ) }
 											</Button>
 										) }
 										<Button size="sm" variant="ghost" icon="refresh" href={ convertUrl }>
-											{ __( 'Re-run', 'ai2kit' ) }
+											{ __( 'Re-run', 'ai-html-2-element' ) }
 										</Button>
 										{ j.status === 'imported' && (
 											<Button size="sm" variant="ghost" icon="undo" onClick={ () => askUndo( j ) }>
-												{ __( 'Undo', 'ai2kit' ) }
+												{ __( 'Undo', 'ai-html-2-element' ) }
 											</Button>
 										) }
 									</td>
@@ -136,7 +136,7 @@ export function History() {
 						{ report.result.sections.map( ( sec, i ) => (
 							<li key={ i }>
 								<span>{ sectionLabel( sec.label ) }</span>
-								<Badge tone={ sec.mode === 'html' ? 'warning' : 'neutral' }>{ sec.mode === 'html' ? __( 'HTML', 'ai2kit' ) : __( 'Native', 'ai2kit' ) }</Badge>
+								<Badge tone={ sec.mode === 'html' ? 'warning' : 'neutral' }>{ sec.mode === 'html' ? __( 'HTML', 'ai-html-2-element' ) : __( 'Native', 'ai-html-2-element' ) }</Badge>
 								<ScoreBadge score={ sec.score } />
 							</li>
 						) ) }
@@ -151,21 +151,21 @@ export function History() {
 
 			{ undo && (
 				<Modal
-					title={ __( 'Undo this import?', 'ai2kit' ) }
+					title={ __( 'Undo this import?', 'ai-html-2-element' ) }
 					onClose={ () => setUndo( null ) }
 					footer={
 						<>
 							<Button variant="ghost" onClick={ () => setUndo( null ) }>
-								{ __( 'Keep it', 'ai2kit' ) }
+								{ __( 'Keep it', 'ai-html-2-element' ) }
 							</Button>
 							<Button variant="danger" loading={ busy } onClick={ doUndo }>
-								{ __( 'Undo import', 'ai2kit' ) }
+								{ __( 'Undo import', 'ai-html-2-element' ) }
 							</Button>
 						</>
 					}
 				>
-					<p>{ __( 'The page moves to the trash, the images this import added are deleted, and your Global Colors & Fonts are restored.', 'ai2kit' ) }</p>
-					{ undo.edited && <p className={ s.warn }>{ __( 'These pages have been edited since import.', 'ai2kit' ) }</p> }
+					<p>{ __( 'The page moves to the trash, the images this import added are deleted, and your Global Colors & Fonts are restored.', 'ai-html-2-element' ) }</p>
+					{ undo.edited && <p className={ s.warn }>{ __( 'These pages have been edited since import.', 'ai-html-2-element' ) }</p> }
 				</Modal>
 			) }
 		</Shell>
