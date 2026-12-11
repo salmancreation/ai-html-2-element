@@ -56,7 +56,7 @@ Ai2Kit Pro is a separate, commercial add-on (whole-site conversion, header/foote
 
 ## Contributing and security
 
-Bug reports are welcome in [Issues](https://github.com/salmancreation/Ai2Kit/issues) — include the report from *Ai2Kit → History → View report*. Please report security problems privately: see [`SECURITY.md`](SECURITY.md).
+Bug reports are welcome in [Issues](https://github.com/salmancreation/ai-html-2-element/issues) — include the report from *AI HTML 2 Element → History → View report*. Please report security problems privately: see [`SECURITY.md`](SECURITY.md).
 
 ## License
 

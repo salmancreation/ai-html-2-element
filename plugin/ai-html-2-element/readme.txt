@@ -128,7 +128,7 @@ Administrators. Sites that run JavaScript can only be converted by users allowed
 
 == Source code ==
 
-AI HTML 2 Element is open source. The admin app in `build/` is compiled from human-readable TypeScript in the public repository — `packages/admin-ui` (the admin screens) and `packages/engine` (the converter): https://github.com/salmancreation/Ai2Kit
+AI HTML 2 Element is open source. The admin app in `build/` is compiled from human-readable TypeScript in the public repository — `packages/admin-ui` (the admin screens) and `packages/engine` (the converter): https://github.com/salmancreation/ai-html-2-element
 
 To build it yourself: `corepack pnpm install`, then `pnpm --filter @ai2kit/admin-ui build`.
 

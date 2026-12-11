@@ -16,4 +16,4 @@ AI HTML 2 Element converts websites built with AI tools — Lovable, Bolt, v0, C
 
 **Requirements:** WordPress 6.5+, PHP 7.4+, Elementor (Free is enough) with Flexbox Container on.
 
-Found a problem or a page that converts badly? [Open an issue](https://github.com/salmancreation/Ai2Kit/issues) — include the Review report (History → View report) and, if you can share it, the source.
+Found a problem or a page that converts badly? [Open an issue](https://github.com/salmancreation/ai-html-2-element/issues) — include the Review report (History → View report) and, if you can share it, the source.

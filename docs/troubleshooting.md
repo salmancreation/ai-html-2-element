@@ -40,4 +40,4 @@ Imports with many images can hit the PHP time limit. The Check step shows your l
 
 ## Still stuck?
 
-[Open an issue](https://github.com/salmancreation/Ai2Kit/issues) with the report from **History → View report**, your WordPress/Elementor/PHP versions, and — if you can share it — the file you converted.
+[Open an issue](https://github.com/salmancreation/ai-html-2-element/issues) with the report from **History → View report**, your WordPress/Elementor/PHP versions, and — if you can share it — the file you converted.
